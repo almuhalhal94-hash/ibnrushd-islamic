@@ -481,7 +481,7 @@ function homeView(v){
   lib.appendChild(h('div',{c:'sub-h',t:'المذكرات والاختبارات'}));
   ['6','7','8','9'].forEach(function(g){var r=h('div',{c:'hs drow'});D.g[g].gen.forEach(function(x){r.appendChild(docCard(x,G[g]))});
     lib.appendChild(h('div',{c:'glabel'},[h('button',{t:G[g]+' ←',onclick:function(){go('#g'+g)}})]));lib.appendChild(r)});
-  if((D.docs||[]).length){lib.appendChild(h('div',{c:'sub-h',t:'التوثيقات'}));var dr=h('div',{c:'hs drow'});D.docs.slice().sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(d){dr.appendChild(docTile(d))});lib.appendChild(dr)}
+  if((D.docs||[]).length){lib.appendChild(h('div',{c:'sub-h',t:'التوثيقات'}));var dr=h('div',{c:'hs drow'});D.docs.filter(function(d){return !d.solo}).sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(d){dr.appendChild(docTile(d))});lib.appendChild(dr)}
   if(D.lib.vid.length){lib.appendChild(h('div',{c:'sub-h',t:'فيديوهاتنا'}));var vs=h('div',{c:'hs vids'});
     D.lib.vid.forEach(function(x){vs.appendChild(h('button',{c:'v',onclick:function(){video(x)}},[x.c?h('img',{src:x.c,alt:''}):null,h('span',{c:'play',t:'▶'}),h('b',{t:x.t})]))});lib.appendChild(vs)}
   if(D.lib.posters.length){lib.appendChild(h('div',{c:'sub-h',t:'مسابقة مزمار داود'}));var ps=h('div',{c:'hs posters'});
@@ -584,13 +584,13 @@ var HEAD_T='أ. يعقوب بوجيري',PREP_T='أ. طلال سعود المه�
 var GRADE_T={6:['أ. عمر محمد إرشاد'],7:['أ. طلال سعود المهلهل'],8:['أ. فلاح طايل شاجرة','أ. طلال سعود المهلهل'],9:['أ. فلاح طايل شاجرة','أ. يعقوب بوجيري']};
 var EXT_ROLE={'أ. وليد جاد':'معلم الاجتماعيات · شارك في تحكيم مسابقة مزمار داود','أ. باسم سمير تقي':'شريك من خارج القسم · الصف الإلكتروني'};
 function gradeOf(t){t=t||'';return /السادس/.test(t)?6:/الأول الإعدادي/.test(t)?7:/الثاني الإعدادي/.test(t)?8:/الثالث الإعدادي/.test(t)?9:0}
-function docWho(d){var w=(d.who||[]).slice(),add=function(n){if(w.indexOf(n)<0)w.push(n)};
+function docWho(d){var w=(d.who||[]).slice(),add=function(n){if(w.indexOf(n)<0)w.push(n)};if(d.solo)return w;
   (GRADE_T[gradeOf(d.t+' '+(d.sub||''))]||[]).forEach(add);
   var kv=(d.kv||[]).map(function(k){return k[1]}).join(' ');D.tch.forEach(function(t){if(kv.indexOf(t.name)>=0)add(t.name)});
   add(HEAD_T);add(PREP_T);return w}
 function extPeople(){var tn=D.tch.map(function(t){return t.name}),o=[];(D.docs||[]).forEach(function(d){docWho(d).forEach(function(n){if(tn.indexOf(n)<0&&!o.some(function(x){return x.name===n}))o.push({name:n,role:EXT_ROLE[n]||'شريك من خارج القسم',cls:[],ext:true})})});return o}
 function allPeople(){return D.tch.concat(extPeople())}
-function docsOf(name){return (D.docs||[]).filter(function(d){return !name||docWho(d).indexOf(name)>=0}).sort(function(a,b){return a.date<b.date?-1:1})}
+function docsOf(name){return (D.docs||[]).filter(function(d){return name?docWho(d).indexOf(name)>=0:!d.solo}).sort(function(a,b){return a.date<b.date?-1:1})}
 /* تحميل التوثيق: يدمج أوراق التوثيق كلها في ملف PDF واحد باسم صاحبه */
 var PDFLIB=null;
 function pdfLib(){if(PDFLIB)return PDFLIB;PDFLIB=new Promise(function(ok,no){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';sc.onload=function(){ok(window.PDFLib)};sc.onerror=function(){PDFLIB=null;no()};document.head.appendChild(sc)});return PDFLIB}
@@ -684,7 +684,7 @@ function pages(L){
   var cover=function(k,t1,t2){n++;return '<section class="pg cov"><div class="hdw"><img src="../img/lh-head.jpg" alt=""></div><div class="pat"></div><div class="cin"><svg class="emb2"><use href="#st"/></svg><div class="k">'+esc(k)+'</div><h1>'+esc(t1)+(t2?'<span>'+esc(t2)+'</span>':'')+'</h1><div class="y">الفصل الدراسي الأول · العام الدراسي 2026–2027</div><div class="upd">محدّث تلقائيًا حتى '+esc(dstr(today))+' · الأسبوع '+wk+' من '+WEEKS+'</div><div class="vis">علمًا نتميّز، قيمًا نسمو، وطنًا نبني</div><div class="prep">إعداد الملف والتوثيق والمنصة الرقمية: <b>'+esc(PREP)+'</b></div></div>'+sig.replace('sig2','sig2')+'</section>'};
   var bar=function(a,b){var p=b?Math.round(a/b*100):0;return '<div style="display:flex;align-items:center;gap:8px"><div class="bar2" style="flex:1"><i style="width:'+p+'%"></i></div><b style="font-size:11px;color:#0a6e4b">'+p+'%</b></div>'};
   var nm=function(s){return RM.names?esc(s):'—'};
-  var DOCS=(D.docs||[]).slice().sort(function(a,b){return a.date<b.date?-1:1});
+  var DOCS=(D.docs||[]).filter(function(d){return RM.mode!=='dept'||!d.solo}).sort(function(a,b){return a.date<b.date?-1:1});
   var dcards=function(list,ttl){if(!list.length)return '';return '<h3>'+(ttl||'التوثيق')+'</h3><div class="dcs">'+list.map(function(d){return '<div class="dci"><img data-enc="'+docPages(d)[0]+'" alt=""><div><b>'+esc(d.t)+'</b><small>'+esc(ddate(d))+' · '+esc(d.sub)+'</small>'+(d.kv||[]).slice(0,2).map(function(k){return '<span>'+esc(k[0])+': '+esc(k[1])+'</span>'}).join('')+'</div></div>'}).join('')+'</div>'};
   var bySec=function(x){return DOCS.filter(function(d){return d.sec===x})};
   var html='';

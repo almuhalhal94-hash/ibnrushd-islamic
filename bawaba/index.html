@@ -524,7 +524,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 Promise.all([
   fetch('../src/tawthiq.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]),
   fetch('../data/magazine.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)
-]).then(([d,m])=>{DOCS=(d||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(m&&m.issues)MAG=m;render()});
+]).then(([d,m])=>{DOCS=(d||[]).filter(x=>!x.solo).sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(m&&m.issues)MAG=m;render()});
 </script>
 </body>
 </html>
