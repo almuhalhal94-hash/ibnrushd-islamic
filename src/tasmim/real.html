@@ -122,7 +122,16 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
 .f2{background:linear-gradient(140deg,#f3c464,#b8862b);color:#2a1b04}
 .f3{grid-column:1/-1;min-height:0;background:linear-gradient(140deg,#1f8a5b,#0b4a33)}.f3::after{animation-delay:1.3s}
 @media (prefers-reduced-motion:reduce){.fx::after{animation:none}}
-.ann{position:relative;height:150px;margin-bottom:44px;perspective:900px}
+.ann{position:relative;height:188px;margin-bottom:44px;perspective:900px}
+.ac.dn{padding:16px 18px 14px;justify-content:flex-start;gap:8px}
+.ac.dn b{font-family:var(--f-q);font-weight:400;font-size:19px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ac.dn b.h{font-family:Amiri,var(--f-q);font-weight:700;font-size:17.5px}
+.ac.dn b.l{font-family:var(--f-ui);font-weight:700;font-size:16px;line-height:1.6}
+.ac.dn .src{margin-top:auto;font-size:12px;opacity:.85;display:flex;justify-content:space-between;gap:8px}.ac.dn .src em{font-style:normal;font-weight:700}
+.ac.dn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-120%);animation:fxs 6s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ac.dn::after{animation:none}}
+.aG{background:linear-gradient(135deg,#1f8a5b,#0b4a33)}.aT{background:linear-gradient(135deg,#138a8a,#0a4650)}
+.dots .cnt{font-size:12px;color:var(--mut);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
 .ac{position:absolute;inset:0;border-radius:26px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .7s var(--ease),opacity .7s var(--ease);box-shadow:0 18px 40px rgba(0,0,0,.35);cursor:pointer}
 .ac[data-p="0"]{transform:none;z-index:3}
 .ac[data-p="1"]{transform:translateY(12px) scale(.94);opacity:.7;z-index:2}
@@ -874,18 +883,13 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
      <button class="ib txb" id="txb" aria-label="تكبير الخط">أ+</button>
      <button class="swap" id="swap">تبديل</button>
      <button class="ib sndb" id="sndb" aria-label="الصوت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="mx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
-     <button class="ib lv" id="bell" aria-label="الإعلانات"><span class="dot">4</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g class="bl"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg></button>
+     <button class="ib lv" id="bell" aria-label="الإعلانات"><span class="dot" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g class="bl"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg></button>
     </div>
    </div>
    <div class="season" id="season"></div>
    <div class="me" id="me"></div>
-   <!-- إعلان ثابت (طلب طلال 11 نوفمبر): اليوم المفتوح + الاختبار الثاني جنب بعض -->
-   <div class="fix2 rv" id="fix2">
-    <button class="fx f1" data-href="{{RT}}yawm/"><span class="tg">اليوم المفتوح</span><b>تقرير ابنك كامل</b><small>برقمه الشخصي، واطبعه من جوالك</small><em id="fxY">يفتح الخميس ١٢ نوفمبر</em></button>
-    <button class="fx f2" data-go="study"><span class="tg">الاثنين ١٦ نوفمبر</span><b>الاختبار الثاني</b><small>نشرة الدروس ومذكرات المراجعة لكل صف</small><em>النشرة والمذكرات ←</em></button>
-    <button class="fx f3" data-href="{{RT}}rudud.html"><span class="tg">ردود القسم 📩</span><b>تم الرد على جميع الرسائل الواردة للقسم</b><small>اكتب الرقم الشخصي لابنك ويظهر لك رد المعلم · محمي لا يراه غيرك</small><em>افتح الردود ←</em></button>
-   </div>
-   <div class="ann rv" id="ann" hidden>
+   <!-- شريط متحرك (طلب طلال 4 ديسمبر): أذكار وآيات وأحاديث صحيحة + مصحف ابن رشد + المجلة، بدل الإعلانات -->
+   <div class="ann rv" id="ann" aria-roledescription="شريط متحرك" aria-label="ذكر وتذكير">
     <div class="annc"><button class="anb" data-an="prev" aria-label="الإعلان السابق"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="dots"></div><button class="anb" data-an="next" aria-label="الإعلان التالي"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
    </div>
    <div class="sec-h rv" style="margin-top:14px"><h3 id="doorsT">وش تبي اليوم؟</h3><small>اضغط أي باب</small></div>
@@ -940,7 +944,8 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
   <section class="view" id="news">
    <div class="sub rv"><button class="bk" data-back aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><div><h2 class="ruq gold">المجلة والأنشطة</h2><p>المجلة والمرئيات وأخبار القسم</p></div></div>
    <div class="issue rv" id="iss">
-    <button class="on" data-iss="2"><img src="{{RT}}img/mag2/01.jpg" alt=""><span><b>العدد ٢ · أكتوبر</b><small>الفاروق عمر · ١٩ صفحة</small></span></button>
+    <button class="on" data-iss="3"><img src="{{RT}}img/mag3/01.jpg" alt=""><span><b>العدد ٣ · نوفمبر</b><small>ذو النورين عثمان · ٢٠ صفحة</small></span></button>
+    <button data-iss="2"><img src="{{RT}}img/mag2/01.jpg" alt=""><span><b>العدد ٢ · أكتوبر</b><small>الفاروق عمر · ١٩ صفحة</small></span></button>
     <button data-iss="1"><img src="{{RT}}img/mag/01.jpg" alt=""><span><b>العدد ١ · سبتمبر</b><small>أبو بكر الصدّيق · ١٣ صفحة</small></span></button>
    </div>
    <div class="bookw rv"><div class="book mg" id="mBook"></div></div>
@@ -1136,7 +1141,7 @@ var IC={
  home:S.replace('width="26" height="26"','width="22" height="22"')+'<path class="rf" d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>'
 };
 var DOORS={
- p:[['/yawm/','openday','اليوم المفتوح','تقرير ابنك كامل برقمه الشخصي، واطبعه من جوالك','wide goldd','جديد'],['grades','grade','درجات ابني','الاختبار والتسميع والملاحظة',''],['journey','path','وين وصلنا؟','الدرس والعرض أسبوع بأسبوع',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات والإجابات',''],['contact','chat','تواصل وردود','راسل المعلم وشوف رده',''],['rukn','lamp','ركن الطالب','يستفتونك، وجلسة مع معلمك','wide','جديد'],['tilawa','quran','ملف التلاوة','المصحف، التسميع، مزمار داود، حملة كتاب الله، واحات القرآن','wide'],['news','mag','المجلة والأنشطة','المجلة والمرئيات',''],['arcade','game','صالة الألعاب','وش يراجع ابنك وهو يلعب','','جديد']],
+ p:[['grades','grade','درجات ابني','الاختبار والتسميع والملاحظة',''],['journey','path','وين وصلنا؟','الدرس والعرض أسبوع بأسبوع',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات والإجابات',''],['contact','chat','تواصل وردود','راسل المعلم وشوف رده',''],['rukn','lamp','ركن الطالب','يستفتونك، وجلسة مع معلمك','wide','جديد'],['tilawa','quran','ملف التلاوة','المصحف، التسميع، مزمار داود، حملة كتاب الله، واحات القرآن','wide'],['news','mag','المجلة والأنشطة','المجلة والمرئيات',''],['arcade','game','صالة الألعاب','وش يراجع ابنك وهو يلعب','','جديد']],
  s:[['journey','path','دروسي','الدرس والعرض والاستماع',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات',''],['tilawa','quran','ملف التلاوة','مصحف وتسميع ومسابقات',''],['arcade','game','صالة الألعاب','٤ ألعاب تراجع فيها',''],['grades','grade','درجاتي','برقمك الشخصي',''],['news','news','المجلة والأنشطة','قلّب المجلة وشوف المرئيات',''],['rukn','lamp','ركن الطالب','يستفتونك: اسأل عن اللي محيّرك · وجلسة مع معلمي','wide goldd','جديد']],
  t:[['tawthiq','print','اطبع التوثيق','ملف إنجازاتنا بالصور والشارة، جاهز لو طلبته الوزارة','wide goldd','للمعلمين'],['tilawa','quran','ملف التلاوة','الأبواب الخمسة',''],['news','mag','المجلة والأنشطة','العددان والمرئيات',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات',''],['contact','chat','تواصل وردود','رسائل أولياء الأمور',''],['arcade','game','صالة الألعاب','٤ ألعاب','wide']]
 };
@@ -1218,7 +1223,7 @@ function back(){var h=hist.pop()||{id:'home'};SND.play('back',.8);
 function moveP(){var bs=$$('#nav button'),p=$('#pill'),i=-1;bs.forEach(function(x,k){var on=x.dataset.go===cur;x.classList.toggle('on',on);if(on)i=k});
  if(!p)return;if(i<0){p.style.opacity=0;return}p.style.opacity=1;var x=bs[i];var w=Math.min(66,x.offsetWidth-4);p.style.setProperty('--pw',w+'px');p.style.right=(x.parentNode.offsetWidth-x.offsetLeft-x.offsetWidth/2-w/2)+'px'}
 function enter(id,mode){var v=document.getElementById(id);
- if(id==='grades')GRD.enter();if(id==='res')STU.render();else STU.stopAu();if(id==='tilawa')tB.reset();if(id==='news'&&!mB.loaded){mB.loaded=1;magLoad('2')}else if(id==='news')mB.reset();
+ if(id==='grades')GRD.enter();if(id==='res')STU.render();else STU.stopAu();if(id==='tilawa')tB.reset();if(id==='news'&&!mB.loaded){mB.loaded=1;magLoad('3')}else if(id==='news')mB.reset();
  var after=function(){v.classList.remove('gx');watch(v);var h=$('.hic',v);if(h){h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit');setTimeout(function(){h.classList.remove('hit')},950)}
   if(cur!=='tilawa'&&typeof stopQ==='function')stopQ();if(id==='journey'){lantern();journey()}if(id==='tilawa')HS.start();if(id==='arcade')setTimeout(cf,60);
   if(id==='tilawa'&&cur==='tilawa'){var t=pendingTab!=null?pendingTab:1;pendingTab=null;setTimeout(function(){tB.goTo(t)},350)}};
@@ -1240,7 +1245,7 @@ document.addEventListener('click',function(e){
  var g=e.target.closest('[data-go]');if(g){if(g.dataset.tab)pendingTab=+g.dataset.tab;
   if(g.classList.contains('ac')&&swiped){swiped=false;return}if(g.closest('.nav')){hist=[];rPush(0,g.dataset.go);show(g.dataset.go,'');rRep()}else if(g.classList.contains('door')||g.classList.contains('ac')||g.classList.contains('fx'))expand(g,g.dataset.go);else go(g.dataset.go);return}
  if(e.target.closest('[data-back]')){rBack();return}
- if(e.target.closest('#bell')){SND.play('bell');$('#sheet').classList.add('on');$('#shade').classList.add('on');return}
+ if(e.target.closest('#bell')){SND.play('bell');$('#sheet').classList.add('on');$('#shade').classList.add('on');annSeenAll();return}
  if(e.target.closest('#shade')){$('#sheet').classList.remove('on');$('#shade').classList.remove('on');return}
  if(e.target.closest('#swap')){setRole(role==='s'?'p':'s');var h=$('#home');h.classList.remove('on');setTimeout(function(){h.classList.add('on');moveP()},60);return}
  if(e.target.closest('#showG')){showG(true);return}
@@ -1264,7 +1269,7 @@ document.addEventListener('pointerdown',function(e){
 /* greeting */
 var hr=new Date().getHours();$('#hiS').textContent=hr<12?'صباح الخير':'مساء الخير';
 /* ---------- announcement stack ---------- */
-var cards=$$('#ann .ac'),k=0,aBusy=false,lastU=0,swiped=false;function lay(){cards.forEach(function(c,i){c.dataset.p=(i-k+cards.length)%cards.length});$$('#ann .dots button').forEach(function(d,i){d.classList.toggle('on',i===k)})}
+var cards=$$('#ann .ac'),k=0,aBusy=false,lastU=0,swiped=false;function lay(){cards.forEach(function(c,i){c.dataset.p=(i-k+cards.length)%cards.length});$$('#ann .dots button').forEach(function(d,i){d.classList.toggle('on',i===k)});var cn=$('#ann .dots .cnt');if(cn)cn.textContent=AR(k+1)+' / '+AR(cards.length)}
 lay();function nextA(){if(aBusy||!cards.length)return;aBusy=true;var top=cards[k];top.classList.add('out');setTimeout(function(){top.classList.remove('out');k=(k+1)%cards.length;lay();aBusy=false},350)}
 function prevA(){if(aBusy||!cards.length)return;aBusy=true;k=(k-1+cards.length)%cards.length;lay();var c=cards[k];c.classList.remove('inl');void c.offsetWidth;c.classList.add('inl');setTimeout(function(){c.classList.remove('inl');aBusy=false},560)}
 function toA(i){if(i===k)return;var f=(i-k+cards.length)%cards.length;if(f===1)nextA();else if(f===cards.length-1)prevA();else{k=i;lay();var c=cards[k];c.classList.remove('inl');void c.offsetWidth;c.classList.add('inl');setTimeout(function(){c.classList.remove('inl')},560)}}
@@ -1603,15 +1608,44 @@ $('#segJ').addEventListener('click',function(e){var b=e.target.closest('button')
 var ACOL=['a1','a2','a3','aGm'];
 function annHref(g){if(!g)return '#home';var h=g.replace(/^index\.html/,'');if(h==='#birrvid')return '#v:birr';if(h.charAt(0)==='#')return parse(h)?h:OLD+h;return RT+g}
 function annTag(t){return (t.match(/^[^\s\w؀-ۿ]+/)||[''])[0]}
-function buildAnn(A){var ann=$('#ann'),ctl=$('#ann .annc');$$('#ann .ac').forEach(function(c){c.remove()});
- A.slice(0,6).forEach(function(a,i){var d=document.createElement('div');d.className='ac '+ACOL[i%4];d.dataset.href=annHref(a.go);d.innerHTML='<span class="tg">'+(a.tag||'إعلان')+'</span><b>'+a.title.replace(/^[^\s\w؀-ۿ]+\s*/,'')+'</b><span>'+(a.cta||'التفاصيل')+' ←</span>';ann.insertBefore(d,ctl)});
- $('#ann .dots').innerHTML=A.slice(0,6).map(function(a,i){return '<button aria-label="الإعلان '+AR(i+1)+'"'+(i?'':' class="on"')+'></button>'}).join('');
- cards=$$('#ann .ac');k=0;lay();
- var sh=$('#sheet');$$('.nt',sh).forEach(function(n){n.remove()});A.forEach(function(a,i){var n=document.createElement('a');n.className='nt'+(i<3?' new':'');n.href=annHref(a.go);n.style.cssText='color:inherit;text-decoration:none';n.innerHTML='<i>'+(annTag(a.title)||'•')+'</i><div><b>'+a.title.replace(/^[^\s\w؀-ۿ]+\s*/,'')+'</b><small>'+(a.body||'')+'</small></div>';sh.appendChild(n)});
- $('#bell .dot').textContent=AR(Math.min(9,A.length))}
+/* home strip (طلب طلال 4 ديسمبر): remembrance and reminders, verses and well-known sahih hadith only, quoted as narrated; plus the mushaf and the magazine */
+var DEEN=[
+ ['ذِكر','«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»','متفق عليه','aG'],
+ ['الصلاة','﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾','سورة النساء: ١٠٣','a2',1],
+ ['مصحف ابن رشد','آيات التلاوة والحفظ لكل صف، ملوّنة بأحكام التجويد، مع معاني الكلمات ووضع التسميع بصوتك','افتح المصحف','a1',0,'mushaf/'],
+ ['الوضوء','«مَن توضّأ فأحسن الوضوء، خرجت خطاياه من جسده، حتى تخرج من تحت أظفاره»','رواه مسلم','aT'],
+ ['الصدقة','«ما نقصت صدقةٌ من مال»','رواه مسلم','a3'],
+ ['ذِكر','﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾','سورة الرعد: ٢٨','aGm',1],
+ ['صلة الرحم','«مَن أحبّ أن يُبسط له في رزقه، ويُنسأ له في أثره، فليصل رحمه»','متفق عليه','aG'],
+ ['العمل التطوعي','«واللهُ في عون العبد ما كان العبدُ في عون أخيه»','رواه مسلم','a2'],
+ ['مجلة نوفمبر','العدد الثالث من مجلة التربية الإسلامية: ذو النورين عثمان بن عفان رضي الله عنه · ٢٠ صفحة','اقرأ المجلة','a1',0,'#news'],
+ ['الصلاة','سُئل النبي ﷺ: أيّ العمل أحبّ إلى الله؟ قال: «الصلاةُ على وقتها»','متفق عليه','aT'],
+ ['الطهارة','«الطُّهورُ شطرُ الإيمان»','رواه مسلم','aG'],
+ ['التعاون','﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾','سورة المائدة: ٢','a3',1],
+ ['ذِكر','«مَن قال: سبحان الله وبحمده، في يومٍ مئة مرة، حُطّت خطاياه وإن كانت مثل زبد البحر»','متفق عليه','aGm'],
+ ['الصدقة','«اتّقوا النار ولو بشقّ تمرة»','متفق عليه','a2'],
+ ['مصحف ابن رشد','سمّع السورة بصوتك، واستمع للقارئ، واعرف معاني الكلمات وأحكام التجويد، من جوالك','افتح المصحف','a1',0,'mushaf/'],
+ ['المعروف','«كلُّ معروفٍ صدقة»','رواه البخاري','aG'],
+ ['الطاعات','«أحبُّ الأعمال إلى الله أدومُها وإن قلّ»','متفق عليه','aT'],
+ ['الكلمة الطيبة','«والكلمةُ الطيبةُ صدقة»','متفق عليه','a3'],
+ ['ذِكر','﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾','سورة البقرة: ١٥٢','aGm',1]
+];
+function buildDeen(){var ann=$('#ann'),ctl=$('#ann .annc');$$('#ann .ac').forEach(function(c){ann.removeChild(c)});
+ DEEN.forEach(function(a){var d=document.createElement('div'),link=!!a[5];d.className='ac dn '+a[3];if(link)d.dataset.href=a[5].charAt(0)==='#'?a[5]:RT+a[5];
+  d.innerHTML='<span class="tg">'+a[0]+'</span><b'+(link?' class="l"':a[4]?'':' class="h"')+'>'+a[1]+'</b><span class="src">'+(link?'<em>'+a[2]+' ←</em>':'<span>'+a[2]+'</span>')+'</span>';ann.insertBefore(d,ctl)});
+ $('#ann .dots').innerHTML='<span class="cnt"></span>';cards=$$('#ann .ac');k=0;lay()}
+buildDeen();
+function buildAnn(A){
+ var sh=$('#sheet');$$('.nt',sh).forEach(function(n){n.remove()});ANNIDS=A.map(function(a){return a.id});var SEEN=annSeen();if(!SEEN){SEEN=ANNIDS.slice(3);annSave(SEEN)}A.forEach(function(a,i){var n=document.createElement('a');n.className='nt'+(SEEN.indexOf(a.id)<0?' new':'');n.dataset.id=a.id;n.href=annHref(a.go);n.style.cssText='color:inherit;text-decoration:none';n.innerHTML='<i>'+(annTag(a.title)||'•')+'</i><div><b>'+a.title.replace(/^[^\s\w؀-ۿ]+\s*/,'')+'</b><small>'+(a.body||'')+'</small></div>';sh.appendChild(n)});
+ annBadge()}
+/* bell badge = announcements this visitor has not seen yet (طلب طلال 4 ديسمبر: كان عالق على ٩). Opening the bell marks them seen */
+var ANNIDS=[];function annSeen(){try{var v=localStorage.getItem('annSeenV2');return v?JSON.parse(v):null}catch(e){return []}}
+function annSave(L){try{localStorage.setItem('annSeenV2',JSON.stringify(L.slice(-200)))}catch(e){}}
+function annBadge(){var S=annSeen()||[],n=ANNIDS.filter(function(id){return S.indexOf(id)<0}).length,d=$('#bell .dot');d.textContent=n>9?'+٩':AR(n);d.hidden=!n}
+function annSeenAll(){var S=annSeen()||[];ANNIDS.forEach(function(id){if(S.indexOf(id)<0)S.push(id)});annSave(S);annBadge()}
 fetch(RT+'ann.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(buildAnn).catch(function(){});
 /* magazine: every real page + PDFs */
-var MAGS={'2':{dir:'img/mag2/',n:19,pdf:'mag/2026-10.pdf',print:'mag/2026-10-print.pdf'},'1':{dir:'img/mag/',n:13,pdf:'mag/2026-09.pdf'}};
+var MAGS={'3':{dir:'img/mag3/',n:20,pdf:'mag/2026-11.pdf',print:'mag/2026-11-print.pdf'},'2':{dir:'img/mag2/',n:19,pdf:'mag/2026-10.pdf',print:'mag/2026-10-print.pdf'},'1':{dir:'img/mag/',n:13,pdf:'mag/2026-09.pdf'}};
 function magLoad(k){var m=MAGS[k],P=[];for(var i=1;i<=m.n;i++)P.push({n:i===1?'الغلاف':'صفحة '+AR(i),h:'<div class="mgpg"><img data-src="'+RT+m.dir+(i<10?'0':'')+i+'.jpg" alt="صفحة '+AR(i)+' من المجلة"></div>'});mB.load(P);magLazy(0);
  $('#magDl').innerHTML='<a href="'+RT+m.pdf+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">تنزيل PDF</a>'+(m.print?'<a href="'+RT+m.print+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">نسخة للطباعة</a>':'')+'<button data-mix="'+k+'" style="color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">فهرس العدد</button>'}
 function magLazy(i){$$('#mBook .leaf img[data-src]').forEach(function(im,k){if(k>=i-1&&k<=i+2){im.src=im.dataset.src;im.removeAttribute('data-src')}})}
