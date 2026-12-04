@@ -150,6 +150,25 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
 .dots button{width:22px;height:26px;display:grid;place-items:center}.dots button::before{content:"";width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.3);transition:width .4s,background .4s}.dots button.on::before{width:22px;background:var(--gold)}
 .anb{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);color:var(--gold2);transition:transform .25s var(--ease),background .25s}.anb:active{transform:scale(.88);background:rgba(233,180,76,.2)}
 .ac.inl{animation:acIn .55s var(--ease)}@keyframes acIn{from{transform:translateX(-120%) rotate(-8deg);opacity:0}}
+/* ---------- tilawa: icon grid + detail sheet (طلب طلال 4 ديسمبر) ---------- */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 18px}
+.tgrid button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:128px;padding:16px 10px;border-radius:24px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:center;transition:transform .25s var(--ease),border-color .25s,background .25s}
+.tgrid button:active{transform:scale(.96);border-color:rgba(233,180,76,.7);background:rgba(233,180,76,.12)}
+.tgrid button.w{grid-column:1/-1;min-height:104px;flex-direction:row;gap:14px}
+.tgrid .ti{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe29a,#c9952e);color:#053524;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.tgrid .ti svg{width:30px;height:30px}
+.tgrid b{font-size:16px;line-height:1.35}
+.tsh{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end}
+.tsh-b{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fadeIn .3s}
+.tsh-c{position:relative;width:100%;max-height:88%;overflow:auto;border-radius:28px 28px 0 0;background:#fbf6ea;color:#1c2b22;padding:22px 18px 30px;animation:tshUp .45s var(--ease)}
+@keyframes tshUp{from{transform:translateY(100%)}}
+.tsh-x{position:sticky;top:0;float:left;width:36px;height:36px;border-radius:50%;background:#0b5c40;color:#fff;font-size:16px;z-index:2}
+.tsh-in .pg{position:static;height:auto;padding:0;background:none;box-shadow:none}
+.tsh-in .pg .ft,.tsh-in .kick{display:none}
+.tsh-in h4{margin-top:2px}
+.tsh-in .more{margin-top:14px;padding:14px;border-radius:16px;background:#fff;border:1px solid rgba(184,134,43,.35);font-size:14px;line-height:1.9}
+.tsh-in .more b{color:#0b5c40}
+.tsh-in .more ul{margin:6px 0 0;padding-inline-start:18px}
 /* ---------- doors ---------- */
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 10px}
 .sec-h h3{font-size:16px}.sec-h small{color:var(--mut);font-size:12px}
@@ -919,12 +938,15 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
 
   <!-- TILAWA FILE -->
   <section class="view" id="tilawa">
-   <div class="sub rv"><button class="bk" data-back aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><div><h2 class="ruq gold">ملف التلاوة</h2><p>كل ما يخص القرآن في كتاب واحد</p></div></div>
-   <div class="tabs rv" id="tTabs"></div>
-   <div class="bookw rv"><div class="book" id="tBook"></div></div>
-   <div class="bnav rv" id="tNav"><button data-bk="prev" aria-label="الصفحة السابقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><span><b id="tPgN">الغلاف</b><br>اسحب الصفحة أو اضغط طرفها<span class="bdots" id="tDots"></span></span><button data-bk="next" aria-label="الصفحة التالية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+   <div class="sub rv"><button class="bk" data-back aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><div><h2 class="ruq gold">ملف التلاوة</h2><p>اضغط أي أيقونة واقرأ التفاصيل</p></div></div>
+   <div class="tgrid rv" id="tGrid"></div>
+   <div class="tabs" id="tTabs" hidden></div>
+   <div class="bookw" hidden><div class="book" id="tBook"></div></div>
+   <div class="bnav" id="tNav" hidden><button data-bk="prev" aria-label="الصفحة السابقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><span><b id="tPgN">الغلاف</b><br>اسحب الصفحة أو اضغط طرفها<span class="bdots" id="tDots"></span></span><button data-bk="next" aria-label="الصفحة التالية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button></div>
    <div class="hsky sr"><div class="sec-h" style="margin:0 0 10px"><h3>سماء الحفظة</h3><small>٢٥ نجمة · المس أي نجمة</small></div><canvas id="hsC"></canvas><div class="hinfo" id="hsI">كل نجمة حافظ لكتاب الله، والثلاث الكبيرة لمن أتمّ القرآن كاملًا.</div></div>
   </section>
+
+  <div class="tsh" id="tSh" hidden><div class="tsh-b" data-tsh-x></div><div class="tsh-c" role="dialog" aria-modal="true"><button class="tsh-x" data-tsh-x aria-label="إغلاق">✕</button><div class="tsh-in" id="tShIn"></div></div></div>
 
   <!-- ARCADE -->
   <section class="view" id="arcade">
@@ -1344,6 +1366,21 @@ var hfzDone=false;
 var tB=Book($('#tBook'),'#tNav','#tDots','#tPgN',function(p){tP=p;if(cur==='tilawa')rRep();$$('#tTabs button').forEach(function(b){var on=+b.dataset.p===p;b.classList.toggle('on',on);if(on){var bar=b.parentNode;bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
  if(p===4){var el=$('#hfz'),t0=performance.now();(function f(t){var x=Math.min(1,(t-t0)/1400);el.textContent=AR(Math.round(25*(1-Math.pow(1-x,3))));if(x<1)requestAnimationFrame(f);else{var c=rel(el);FX.stars(c.l+c.w/2,c.t+c.h/2,26);SND.play('star')}})(t0)}});
 tB.load(TP);
+var TMORE=[
+ '',
+ '<div class="more"><b>ماذا فيه؟</b><ul><li>آيات التلاوة والحفظ المقررة لكل صف في الفصل الأول.</li><li>أحكام التجويد ملوّنة على الآيات، ولكل لون حكمه.</li><li>معاني الكلمات الصعبة تحت كل آية.</li><li>الاستماع لتلاوة القارئ قبل التسميع.</li><li>وضع التسميع: يسمّع الطالب بصوته من الجوال ويرسل تلاوته لمعلمه.</li></ul><b>كيف يستخدمه ابنك؟</b> يفتح المصحف، يختار صفه والسورة، يستمع ثم يسمّع.</div>',
+ '<div class="more"><b>كيف تتابع ابنك؟</b><ul><li>اسأله عن مقطع هذا الأسبوع واستمع له يقرأ.</li><li>شجّعه يسمع المقطع من القارئ قبل النوم.</li><li>ملاحظة المعلم على التسميع تظهر في «درجات ابني».</li></ul></div>',
+ '<div class="more"><b>عن المسابقة:</b> مسابقة تلاوة يتنافس فيها طلاب كل صف في جولة خاصة بهم، يحكّمها معلمو القسم، ويُكرَّم الفائزون بشهادات تقدير. اكتملت جولاتها الأربع هذا الفصل، وأسماء الفرسان وصورهم في ملف التلاوة الكامل.</div>',
+ '<div class="more"><b>عن الحملة:</b> لوحة شرف لطلاب المدرسة الحافظين لكتاب الله، ومنهم من أتمّ القرآن كاملًا فلبس «تاج الحفظة». وفي ملف التلاوة قصص نجاحهم.</div>',
+ '<div class="more"><b>كيف يشارك ابنك؟</b> يحضر للمركز وقت الفسحة، ويقرأ على المعلم المشرف، ويتعلّم التلاوة الصحيحة مع زملائه. المشاركة مفتوحة لكل الطلاب.</div>'
+];
+var TI={1:'quran',2:'chat',3:'news',4:'grade',5:'path'};
+$('#tGrid').innerHTML=TAB.map(function(t,k){return '<button data-tg="'+(k+1)+'"'+(k===0?' class="w"':'')+'><span class="ti">'+IC[t[1]].replace('width="26" height="26"','')+'</span><b>'+t[0]+'</b></button>'}).join('');
+function tOpen(k){var P=TP[k];if(!P)return;$('#tShIn').innerHTML=P.h+(TMORE[k]||'');var sh=$('#tSh');sh.hidden=false;$('.tsh-c',sh).scrollTop=0;SND.play('page',.6);
+ if(k===4){var el=$('#tShIn #hfz'),t0=performance.now();if(el)(function f(t){var x=Math.min(1,(t-t0)/1400);el.textContent=AR(Math.round(25*(1-Math.pow(1-x,3))));if(x<1)requestAnimationFrame(f)})(t0)}}
+function tClose(){$('#tSh').hidden=true;if(typeof stopQ==='function')stopQ()}
+document.addEventListener('click',function(e){var g=e.target.closest('#tGrid [data-tg]');if(g){tOpen(+g.dataset.tg);return}if(e.target.closest('[data-tsh-x]'))tClose();if(e.target.closest('#tShIn a'))setTimeout(tClose,50)});
+tB.goTo=function(){};
 function magPages(arr){return arr.map(function(s,k){return {n:k===0?'الغلاف':'صفحة '+AR(k+1),h:'<div class="mgpg"><img src="i/'+s+'.jpg" alt="صفحة من المجلة"></div>'}})}
 var MAG={'2':magPages(['m2-1','m2-2','m2-3','m2-4','m2-5']),'1':magPages(['m1-1','m1-2'])};
 var mB=Book($('#mBook'),'#mNav','#mDots','#mPgN',function(p){magLazy(p)});
@@ -1648,7 +1685,7 @@ fetch(RT+'ann.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(
 /* magazine: every real page + PDFs */
 var MAGS={'3':{dir:'img/mag3/',n:20,pdf:'mag/2026-11.pdf',print:'mag/2026-11-print.pdf'},'2':{dir:'img/mag2/',n:19,pdf:'mag/2026-10.pdf',print:'mag/2026-10-print.pdf'},'1':{dir:'img/mag/',n:13,pdf:'mag/2026-09.pdf'}};
 function magLoad(k){var m=MAGS[k],P=[];for(var i=1;i<=m.n;i++)P.push({n:i===1?'الغلاف':'صفحة '+AR(i),h:'<div class="mgpg"><img data-src="'+RT+m.dir+(i<10?'0':'')+i+'.jpg" alt="صفحة '+AR(i)+' من المجلة"></div>'});mB.load(P);magLazy(0);
- $('#magDl').innerHTML='<a href="'+RT+m.pdf+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">تنزيل PDF</a>'+(m.print?'<a href="'+RT+m.print+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">نسخة للطباعة</a>':'')+'<button data-mix="'+k+'" style="color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">فهرس العدد</button>'}
+ $('#magDl').innerHTML='<a href="'+RT+m.pdf+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">تنزيل PDF</a>'+'<button data-mix="'+k+'" style="color:inherit;display:grid;justify-items:center;gap:5px;padding:11px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:12px">فهرس العدد</button>'}
 function magLazy(i){$$('#mBook .leaf img[data-src]').forEach(function(im,k){if(k>=i-1&&k<=i+2){im.src=im.dataset.src;im.removeAttribute('data-src')}})}
 
 /* ===== study resources: review notes, the full solved twin memo and first-exam answers, read from site.html so they stay in sync ===== */
@@ -1931,14 +1968,14 @@ var HS=(function(){var cv=$('#hsC'),c=cv.getContext('2d'),S=[],d=1,raf=null,sel=
   var r=rel(cv);FX.stars(r.l+s.x*r.w,r.t+s.y*r.h,s.big?24:10);SND.play('star',s.big?.8:.5)});
  return {start:function(){size();if(!raf)raf=requestAnimationFrame(draw)}}})();
 /* --- living mushaf: words light up one by one --- */
-function wrapAyah(){var ay=$('#tBook .ay');if(!ay||ay.dataset.w)return;ay.dataset.w=1;var out='';
+function wrapAyah(){var ay=$('#tShIn .ay');if(!ay||ay.dataset.w)return;ay.dataset.w=1;var out='';
  [].slice.call(ay.childNodes).forEach(function(n){if(n.nodeType===3)out+=n.textContent.split(/(\s+)/).map(function(w){return /^\s*$/.test(w)||/[﴿﴾۝]/.test(w)&&w.length<3?w:'<span class="w">'+w+'</span>'}).join('');else out+='<span class="w">'+n.outerHTML+'</span>'});ay.innerHTML=out}
 var QT={afasy:[[0.2,1.55],[1.55,2.85],[2.85,4.72],[4.72,5.89],[5.89,9.17],[9.22,9.66],[9.66,10.39],[10.39,14.62],[14.69,15.57],[15.57,20.34]],dosari:[[0.25,1.49],[1.49,2.45],[2.45,4.42],[4.42,5.48],[5.48,7.03],[7.12,7.53],[7.53,8.99],[8.99,10.51],[10.62,12.17],[12.17,14.4]]};
 var QA={afasy:new Audio('sfx/q-afasy.mp3'),dosari:new Audio('sfx/q-dosari.mp3')},qCur=null,qRaf=null;QA.afasy.preload=QA.dosari.preload='none';
-function stopQ(){if(qCur){QA[qCur].pause();qCur=null}cancelAnimationFrame(qRaf);$$('#tBook .ay .w').forEach(function(w){w.classList.remove('on')});$$('#tBook .acts [data-q]').forEach(function(x){x.classList.remove('playing')})}
-function playQ(k){var was=qCur===k;stopQ();if(was)return;wrapAyah();var ws=$$('#tBook .ay .w'),au=QA[k],T=QT[k];qCur=k;$('#tBook .acts [data-q="'+k+'"]').classList.add('playing');au.currentTime=0;
+function stopQ(){if(qCur){QA[qCur].pause();qCur=null}cancelAnimationFrame(qRaf);$$('#tShIn .ay .w').forEach(function(w){w.classList.remove('on')});$$('#tShIn .acts [data-q]').forEach(function(x){x.classList.remove('playing')})}
+function playQ(k){var was=qCur===k;stopQ();if(was)return;wrapAyah();var ws=$$('#tShIn .ay .w'),au=QA[k],T=QT[k];qCur=k;$('#tShIn .acts [data-q="'+k+'"]').classList.add('playing');au.currentTime=0;
  au.play().then(function(){(function f(){if(qCur!==k)return;var t=au.currentTime;ws.forEach(function(w,i){w.classList.toggle('on',!!T[i]&&t>=T[i][0]&&t<T[i][1]+.05)});if(!au.ended)qRaf=requestAnimationFrame(f);else stopQ()})()}).catch(function(){stopQ();toast('ما قدر يشغّل التلاوة، جرّب مرة ثانية.')})}
-document.addEventListener('click',function(e){var a=e.target.closest('#tBook .acts span');if(!a)return;if(a.dataset.q){playQ(a.dataset.q);return}toast('<b>'+a.textContent+'</b><br>في الموقع الحقيقي يشتغل هنا مباشرة.')});
+document.addEventListener('click',function(e){var a=e.target.closest('#tShIn .acts span');if(!a)return;if(a.dataset.q){playQ(a.dataset.q);return}toast('<b>'+a.textContent+'</b><br>في الموقع الحقيقي يشتغل هنا مباشرة.')});
 /* --- listen to the lesson (Fahad voice, explanation only, no recitation) --- */
 var lsn=new Audio('sfx/lesson.mp3');lsn.preload='none';
 if(0)$('#lsnB').addEventListener('click',function(){var b=this;if(!lsn.paused){lsn.pause();b.classList.remove('playing');return}lsn.currentTime=0;lsn.play().then(function(){b.classList.add('playing')}).catch(function(){toast('ما قدر يشغّل الصوت، جرّب مرة ثانية.')})});

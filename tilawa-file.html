@@ -203,7 +203,7 @@ footer{margin-top:50px;background:linear-gradient(165deg,#0b7350,#053524 60%,#02
 
 <header class="hero">
  <div class="wrap">
-  <div class="top"><a href="./"><img src="icons/icon-192.png" alt="" style="width:22px;height:22px;border-radius:6px"> موقع القسم</a><button class="pr" onclick="print()">🖨️ طباعة / حفظ PDF</button></div>
+  <div class="top"><a href="./"><img src="icons/icon-192.png" alt="" style="width:22px;height:22px;border-radius:6px"> موقع القسم</a><button class="pr" onclick="print()" hidden>🖨️ طباعة / حفظ PDF</button><script>if(/[?&]print/.test(location.search)){var _pb=document.querySelector('.top .pr');if(_pb)_pb.hidden=false}</script></div>
   <div class="official"><img src="img/lh-banner.jpg" alt="مملكة البحرين · وزارة التربية والتعليم · إدارة العمليات التعليمية المنطقة 3 · مدرسة ابن رشد الإعدادية للبنين"></div>
   <div class="hc">
    <div class="star"><svg viewBox="0 0 200 200"><path d="M100 8 L124 76 L192 100 L124 124 L100 192 L76 124 L8 100 L76 76 Z"/><rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"/><rect x="45" y="45" width="110" height="110"/><circle cx="100" cy="100" r="92"/></svg><img src="icons/icon-192.png" alt=""></div>
