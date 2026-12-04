@@ -1,5 +1,5 @@
 /* service worker: page always fresh from the network when online (offline falls back to the last copy); images and lesson strips cached after first view */
-const V='isl-v1-nc',META='isl-meta';
+const V='isl-v2-nc',META='isl-meta';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','./icons/icon-192.png','./manifest.webmanifest'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('isl-')&&x!==V&&x!==META).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;

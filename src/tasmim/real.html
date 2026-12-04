@@ -839,7 +839,7 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
   <h2 class="gold">قسم التربية الإسلامية</h2>
   <p>مدرسة ابن رشد الإعدادية للبنين · المنطقة التعليمية (٣) · مملكة البحرين.<br>الموقع مصمم للجوال: امسح الرمز بكاميرا جوالك، أو تصفّح هنا مباشرة.</p>
   <img src="{{RT}}img/qr.png" alt="رمز الموقع" style="width:170px;border-radius:16px;background:#fff;padding:10px">
-  <div class="nbtn"><button id="replay">أعد مشهد الدخول</button><a href="{{OLD}}" style="font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid rgba(233,180,76,.5);color:var(--gold2);text-decoration:none">النسخة الكلاسيكية</a></div>
+  <div class="nbtn"><a href="{{OLD}}" style="font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid rgba(233,180,76,.5);color:var(--gold2);text-decoration:none">النسخة الكلاسيكية</a></div>
  </aside>
 
  <div class="phone"><div class="screen" id="scr">
@@ -1088,7 +1088,7 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
   <div class="toast" id="toast"></div>
   <nav class="nav hide" id="nav"><span class="pill" id="pill"></span></nav>
   <div class="shade" id="shade"></div>
-  <div class="sheet" id="sheet"><div class="grab"></div><h3>كل الإعلانات في مكان واحد</h3>
+  <div class="sheet" id="sheet"><div class="grab"></div><h3>كل الإعلانات في مكان واحد</h3><div id="pushHost"></div>
    <div class="nt new"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></i><div><b>صدر عدد أكتوبر من المجلة</b><small>اليوم · قلّبه من «المجلة والأخبار»</small></div></div>
    <div class="nt new"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></i><div><b>نُشرت درجات الاختبار الأول</b><small>اليوم · من «درجات ابني»</small></div></div>
    <div class="nt new"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>تم الرد على استفسارات أولياء الأمور</b><small>أمس · من «تواصل وردود»</small></div></div>
@@ -1150,6 +1150,7 @@ var NAV={p:[['home','home','الرئيسية'],['grades','grade','ابني'],['s
  t:[['home','home','الرئيسية'],['tawthiq','print','التوثيق'],['tilawa','quran','التلاوة'],['news','mag','المجلة']]};
 var role='p',cur='splash',hist=[],tP=null;
 /* ---------- router: every page has its own address, so the phone's back button, reloads and returning from a PDF, a game or the mushaf land exactly where the visitor was ---------- */
+function lsRole(){try{return localStorage.getItem('isl-role')}catch(e){return null}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
 var VIEWS=['home','grades','journey','tilawa','arcade','news','study','res','contact','rukn','tawthiq'];
 var OLDMAP={review:['res','review'],twin:['res','twin'],answers:['res','answers'],exam:['study'],dars:['res','dars'],tilawa:['res','tila'],magazine:['news'],games:['arcade']};
@@ -1245,9 +1246,9 @@ document.addEventListener('click',function(e){
  var g=e.target.closest('[data-go]');if(g){if(g.dataset.tab)pendingTab=+g.dataset.tab;
   if(g.classList.contains('ac')&&swiped){swiped=false;return}if(g.closest('.nav')){hist=[];rPush(0,g.dataset.go);show(g.dataset.go,'');rRep()}else if(g.classList.contains('door')||g.classList.contains('ac')||g.classList.contains('fx'))expand(g,g.dataset.go);else go(g.dataset.go);return}
  if(e.target.closest('[data-back]')){rBack();return}
- if(e.target.closest('#bell')){SND.play('bell');$('#sheet').classList.add('on');$('#shade').classList.add('on');annSeenAll();return}
+ if(e.target.closest('#bell')){SND.play('bell');$('#sheet').classList.add('on');$('#shade').classList.add('on');annSeenAll();if(window.IslPush)IslPush.box($('#pushHost'));return}
  if(e.target.closest('#shade')){$('#sheet').classList.remove('on');$('#shade').classList.remove('on');return}
- if(e.target.closest('#swap')){setRole(role==='s'?'p':'s');var h=$('#home');h.classList.remove('on');setTimeout(function(){h.classList.add('on');moveP()},60);return}
+ if(e.target.closest('#swap')){setRole(role==='s'?'p':'s');ss('role',role);try{localStorage.setItem('isl-role',role)}catch(e){}var h=$('#home');h.classList.remove('on');setTimeout(function(){h.classList.add('on');moveP()},60);return}
  if(e.target.closest('#showG')){showG(true);return}
  if(e.target.closest('#altG')){showG(!fullNow);return}
  if(e.target.closest('#replay')){replay();return}
@@ -1954,8 +1955,7 @@ function gate(){var gt=$('#gate');gt.hidden=false;gt.addEventListener('click',fu
 if(H0==='mualim'||/mualim/.test(Q)){setRole('t');ss('role','t');start(null)}
 else if(T0){setRole(ss('role')||'p');start(T0)}
 else if(H0&&!RT){location.replace(OLD+location.hash)}
-else if(ss('in')){setRole(ss('role')||'p');start(null)}
-else gate();
+else{setRole(ss('role')||lsRole()||'p');start(null)}
 
 /* ===== الطبقة السينمائية (CIN): كل أيقونة تفتح كإعلان موشن ===== */
 var CIN=(function(){
