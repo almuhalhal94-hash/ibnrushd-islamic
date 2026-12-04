@@ -1971,6 +1971,7 @@ else if(H0&&!RT){location.replace(OLD+location.hash)}
 else{setRole(ss('role')||lsRole()||'p');start(null)}
 
 /* ===== الطبقة السينمائية (CIN): كل أيقونة تفتح كإعلان موشن ===== */
+var cur0=cur;
 var CIN=(function(){
  if(RM)return {};
  /* لون لكل صفحة: [الأساس، الفاتح، الغامق، لون التذهيب] */
@@ -1996,8 +1997,8 @@ var CIN=(function(){
  var cur=null;
 
  /* المشهد: انكشاف دائري من مكان الأيقونة، نجمة تلف، عنوان كلمة كلمة، ثم الكاميرا تبعد والبطاقات تطير */
- function scene(id,cx,cy,full,onMid){
-  var c=PC[id]||PC.home,t=title(id),W=scr.offsetWidth,H=scr.offsetHeight,D=full?1:.72;
+ function scene(id,cx,cy,full,onMid,tt){
+  var c=PC[id]||PC.home,t=tt||title(id),W=scr.offsetWidth,H=scr.offsetHeight,D=full?1:.72;
   var o=document.createElement('div');o.className='cin';o.style.setProperty('--pc',c[0]);o.style.setProperty('--pc2',c[1]);o.style.setProperty('--pc3',c[2]);
   var words=t.split(/\s+/).filter(Boolean);
   o.innerHTML='<div class="ir" style="left:'+cx+'px;top:'+cy+'px"></div><div class="gl"></div><div class="cam"><div class="st">'+STAR(c[3])+'</div>'
@@ -2045,7 +2046,7 @@ var CIN=(function(){
 
  /* فتح أي أيقونة (باب) */
  var _expand=expand;
- expand=function(el,id){if(!id||!document.getElementById(id))return _expand(el,id);
+ var cinExpand=function(el,id){if(!id||!document.getElementById(id))return _expand(el,id);
   var r=rel(el);SND.init&&SND.init();
   play('cin-trail',.95,.9);
   scene(id,r.l+r.w/2,r.t+r.h/2,true,function(){go(id,r)});
@@ -2055,7 +2056,7 @@ var CIN=(function(){
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#nav [data-go]');navEl=b||null},true);
  var _show=show;
  show=function(id,mode){nextId=id;return _show(id,mode)};
- PTX=function(){var id=nextId;if(!id||!PC[id])return;var x=scr.offsetWidth/2,y=scr.offsetHeight*.9;
+ PTX=function(){};var cinPTX=function(){var id=nextId;if(!id||!PC[id])return;var x=scr.offsetWidth/2,y=scr.offsetHeight*.9;
   if(navEl){var r=rel(navEl);x=r.l+r.w/2;y=r.t+r.h/2}navEl=null;
   play('cin-nav',.85);scene(id,x,y,false,null);
  };
@@ -2064,13 +2065,19 @@ var CIN=(function(){
  /* أصوات الموقع القديمة للفتح والرجوع والانتقال تُستبدل بأصوات المشهد */
  var _sp=SND.play;SND.play=function(n,v,off){if(n==='back'||n==='door'||n==='flick')return;if(window.__cinLog)__cinLog.push(['snd',n,performance.now(),v==null?1:v,off||0,1]);return _sp.apply(this,arguments)};
  /* الرجوع: صوت هوا معكوس */
- var _back=back;back=function(){if(cur)cur.finish();play('cin-back',.7);return _back()};
+ var _back=back;back=function(){if(cur)cur.finish();return _back()};
 
  /* داخل الصفحة: العنوان يطلع لفوق مع السحب وparallax خفيف */
  [].forEach.call(document.querySelectorAll('.view'),function(v){var h=v.querySelector('.sub');if(!h)return;var raf=0;
   v.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var y=Math.min(1,v.scrollTop/160);
    h.style.transform='translate3d(0,'+(v.scrollTop*.35)+'px,0) scale('+(1-y*.06)+')';h.style.opacity=1-y*.85})},{passive:true})});
- return {scene:scene,play:play,PC:PC};
+ /* المشهد الافتتاحي: مرة وحدة أول ما ينفتح التطبيق، بنفس رنة الانتقال (cin-trail) */
+ function opening(){if(ss('cinOpen'))return;ss('cinOpen','1');SND.init&&SND.init();
+  var go1=function(){try{if(ctx&&ctx.state!=='running')ctx.resume()}catch(e){}play('cin-trail',.95,.9)};
+  if(buf['cin-trail'])go1();else{var n=0,w=setInterval(function(){if(buf['cin-trail']||++n>15){clearInterval(w);go1()}},60)}
+  scene('home',scr.offsetWidth/2,scr.offsetHeight/2,true,null,'مدرسة ابن رشد')}
+ if(cur0==='home')setTimeout(opening,80);
+ return {scene:scene,play:play,PC:PC,opening:opening};
 })();
 
 })();
