@@ -177,11 +177,19 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
 @keyframes tshUp{from{transform:translateY(100%)}}
 .tsh-x{position:sticky;top:0;float:left;width:36px;height:36px;border-radius:50%;background:#0b5c40;color:#fff;font-size:16px;z-index:2}
 .tsh-in .pg{position:static;height:auto;padding:0;background:none;box-shadow:none}
-.tsh-in .pg .ft,.tsh-in .kick{display:none}
+.tsh-in .pg .ft,.tsh-in .kick,.tsh-in .pg::before,.tsh-in .pg::after{display:none}
 .tsh-in h4{margin-top:2px}
 .tsh-in .more{margin-top:14px;padding:14px;border-radius:16px;background:#fff;border:1px solid rgba(184,134,43,.35);font-size:14px;line-height:1.9}
 .tsh-in .more b{color:#0b5c40}
 .tsh-in .more ul{margin:6px 0 0;padding-inline-start:18px}
+.mzc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.mzc span{display:grid;place-items:center;padding:10px 4px;border-radius:14px;background:#0b5c40;color:#fff;font-size:12px}.mzc b{font-size:20px;color:#f6d690}
+.mzg{margin-top:18px}.mzh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.mzh i{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe29a,#c9952e);color:#053524;font-style:normal;font-weight:700}.mzh b{display:block;font-size:16px;color:#0b5c40}.mzh small{font-size:12px;color:#6b5a3a}
+.mzd{padding:12px;border-radius:16px;background:#fff;border:1px solid rgba(184,134,43,.3);margin-bottom:10px}.mzd.win{background:#fff8e6;border-color:#e9b44c}
+.mzd h5{margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#1c2b22}.mzd ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}.mzd li{font-size:13px;line-height:1.7}.mzd li span{color:#6b5a3a}.mzd li span::after{content:": "}.mzd li b{color:#0b5c40}
+.mzd video{width:100%;border-radius:12px;margin-bottom:8px;background:#000}
+.nt2{font-size:12.5px;color:#6b5a3a;line-height:1.8;margin:8px 0 0}
+.mzs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scroll-snap-type:x mandatory}.mzs img{flex:0 0 72%;height:150px;object-fit:cover;border-radius:12px;scroll-snap-align:start}
+.mzlb{position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:14px;animation:fadeIn .25s}.mzlb img{max-width:100%;max-height:100%;border-radius:10px}
 /* ---------- doors ---------- */
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 10px}
 .sec-h h3{font-size:16px}.sec-h small{color:var(--mut);font-size:12px}
@@ -1370,7 +1378,7 @@ var TP=[
  {n:'الغلاف',h:'<div class="cover">'+EMB+'<h4 class="gold">ملف التلاوة</h4><p>قسم التربية الإسلامية · مدرسة ابن رشد الإعدادية للبنين</p><small>الفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧</small></div>'},
  {n:'مصحف ابن رشد',h:'<div class="pg">'+kick('١','الباب الأول')+'<h4>مصحف ابن رشد</h4><p>السور المقررة لكل صف، بصوت القارئ، وأحكام التجويد ملوّنة.</p><div class="ay">﴿وَأَصۡحَٰبُ ٱلۡيَمِينِ مَآ أَصۡحَٰبُ ٱلۡيَمِينِ ۝ فِي سِدۡرٖ <span class="tj">مَّخۡضُودٖ</span> ۝ وَطَلۡحٖ <span class="tj2">مَّنضُودٖ</span>﴾</div><div class="leg"><span style="--c:#1c74c9">إخفاء</span><span style="--c:#d2561e">مد</span><span style="--c:#0b5c40">غنة</span></div><div class="acts"><span data-q="afasy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>العفاسي</span><span data-q="dosari"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>الدوسري</span><a href="'+RT+'mushaf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>افتح المصحف</a></div></div>'},
  {n:'التلاوة والتسميع',h:'<div class="pg">'+kick('٢','الباب الثاني')+'<h4>التلاوة والتسميع</h4><p>كل صف له مقطع تلاوة أسبوعي حسب الخطة، يسمعه ويتدرب عليه ثم يسمّعه للمعلم.</p><div class="steps"><div><b>١</b>استمع للمقطع</div><div><b>٢</b>سمّع للمعلم</div><div><b>٣</b>استلم ملاحظتك</div></div><p>وفي «ملف التلاوة» الكامل: خطة كل صف أسبوع بأسبوع، وعروض التلاوة، والسور المقررة للاستماع.</p><div class="acts"><a href="'+RT+'tilawa-file.html">ملف التلاوة الكامل</a><a href="#res/tila">تلاوة هذا الأسبوع</a></div></div></div>'},
- {n:'مزمار داود',h:'<div class="pg">'+kick('٣','الباب الثالث')+'<h4>مزمار داود</h4><div class="ph" style="height:120px"><img src="jadid/i/z2.jpg" alt="من جولات مسابقة مزمار داود"></div><div class="rds"><div class="rd ok"><i>١</i>الجولة الأولى · السادس الابتدائي<em>٥ أكتوبر</em></div><div class="rd ok"><i>٢</i>الجولة الثانية · الأول الإعدادي<em>١٢ أكتوبر</em></div><div class="rd ok"><i>٣</i>الجولة الثالثة · الثاني الإعدادي<em>١٩ أكتوبر</em></div><div class="rd ok"><i>٤</i>الجولة الأخيرة · الثالث الإعدادي<em>٢٦ أكتوبر</em></div></div><div class="acts"><a href="'+RT+'tilawa-file.html#mizmar">الفرسان والتوثيق</a></div></div>'},
+ {n:'مزمار داود',h:'<div class="pg">'+kick('٣','الباب الثالث')+'<h4>مزمار داود</h4><p>مسابقة تلاوة القرآن الكريم في مركز واحات القرآن الكريم، أربع جولات من السادس الابتدائي إلى الثالث الإعدادي، بالشراكة مع قسم الاجتماعيات.</p><div class="ay" style="font-size:17px;line-height:2">«لقد أوتيتَ مزمارًا من مزامير آل داود»<br><small style="font-family:var(--f-ui);font-size:12px">قاله النبي ﷺ لأبي موسى الأشعري رضي الله عنه · متفق عليه</small></div><div class="mzc"><span><b>٢٠</b>أحكام التجويد</span><span><b>١٠</b>جمال الصوت</span><span><b>١٠</b>سلاسة الأداء</span></div><div id="mzBox"><p class="nt2">لحظة، نجهّز الجولات…</p></div></div>'},
  {n:'حملة كتاب الله',h:'<div class="pg">'+kick('٤','الباب الرابع')+'<h4>حملة كتاب الله</h4><div class="big"><b id="hfz">٠</b><span>حافظًا لكتاب الله<br>من طلاب المدرسة</span></div><span class="tag"><svg width="14" height="12" viewBox="0 0 54 34"><path d="M3 30L7 8l11 11L27 2l9 17L47 8l4 22z" fill="currentColor"/></svg>تاج الحفظة · ٣ طلاب أتمّوا القرآن كاملًا</span><div class="ph" style="flex:1;min-height:0"><img src="jadid/i/p1.jpg" alt="لوحة شرف حملة كتاب الله" style="object-position:top"></div><div class="acts"><a href="'+RT+'tilawa-file.html#crowns">قصص النجاح</a></div></div>'},
  {n:'واحات القرآن',h:'<div class="pg">'+kick('٥','الباب الخامس')+'<h4>واحات القرآن</h4><div class="ph" style="height:150px"><img src="jadid/i/z3.jpg" alt="حلقة تلاوة في مركز واحات القرآن"></div><ul class="ul"><li>مركز واحات القرآن الكريم وقت الفسحة.</li><li>حلقات تلاوة وتعليم القرآن لكل المستويات.</li><li>أبوابه مفتوحة لكل الطلاب لحضور جولات المسابقة والتشجيع.</li></ul><div class="ft"><span>ملف التلاوة · قسم التربية الإسلامية</span><span>٥ / ٥</span></div></div>'}
 ];
@@ -1383,17 +1391,36 @@ var TMORE=[
  '',
  '<div class="more"><b>ماذا فيه؟</b><ul><li>آيات التلاوة والحفظ المقررة لكل صف في الفصل الأول.</li><li>أحكام التجويد ملوّنة على الآيات، ولكل لون حكمه.</li><li>معاني الكلمات الصعبة تحت كل آية.</li><li>الاستماع لتلاوة القارئ قبل التسميع.</li><li>وضع التسميع: يسمّع الطالب بصوته من الجوال ويرسل تلاوته لمعلمه.</li></ul><b>كيف يستخدمه ابنك؟</b> يفتح المصحف، يختار صفه والسورة، يستمع ثم يسمّع.</div>',
  '<div class="more"><b>كيف تتابع ابنك؟</b><ul><li>اسأله عن مقطع هذا الأسبوع واستمع له يقرأ.</li><li>شجّعه يسمع المقطع من القارئ قبل النوم.</li><li>ملاحظة المعلم على التسميع تظهر في «درجات ابني».</li></ul></div>',
- '<div class="more"><b>عن المسابقة:</b> مسابقة تلاوة يتنافس فيها طلاب كل صف في جولة خاصة بهم، يحكّمها معلمو القسم، ويُكرَّم الفائزون بشهادات تقدير. اكتملت جولاتها الأربع هذا الفصل، وأسماء الفرسان وصورهم في ملف التلاوة الكامل.</div>',
+ '',
  '<div class="more"><b>عن الحملة:</b> لوحة شرف لطلاب المدرسة الحافظين لكتاب الله، ومنهم من أتمّ القرآن كاملًا فلبس «تاج الحفظة». وفي ملف التلاوة قصص نجاحهم.</div>',
  '<div class="more"><b>كيف يشارك ابنك؟</b> يحضر للمركز وقت الفسحة، ويقرأ على المعلم المشرف، ويتعلّم التلاوة الصحيحة مع زملائه. المشاركة مفتوحة لكل الطلاب.</div>'
 ];
 var TI={1:'quran',2:'chat',3:'news',4:'grade',5:'path'};
 $('#tGrid').innerHTML=TAB.map(function(t,k){return '<button data-tg="'+(k+1)+'"'+(k===0?' class="w"':'')+'><span class="ti">'+IC[t[1]].replace('width="26" height="26"','')+'</span><b>'+t[0]+'</b></button>'}).join('');
-function tOpen(k){var P=TP[k];if(!P)return;$('#tShIn').innerHTML=P.h+(TMORE[k]||'');var sh=$('#tSh');sh.hidden=false;$('.tsh-c',sh).scrollTop=0;SND.play('page',.6);
+function tOpen(k){var P=TP[k];if(!P)return;$('#tShIn').innerHTML=P.h+(TMORE[k]||'');var sh=$('#tSh');sh.hidden=false;$('.tsh-c',sh).scrollTop=0;SND.play('page',.6);if(k===3)mzRender();
  if(k===4){var el=$('#tShIn #hfz'),t0=performance.now();if(el)(function f(t){var x=Math.min(1,(t-t0)/1400);el.textContent=AR(Math.round(25*(1-Math.pow(1-x,3))));if(x<1)requestAnimationFrame(f)})(t0)}}
-function tClose(){$('#tSh').hidden=true;if(typeof stopQ==='function')stopQ()}
+function tClose(){if($('#tShIn video'))$$('#tShIn video').forEach(function(v){v.pause()});$('#tSh').hidden=true;if(typeof stopQ==='function')stopQ()}
 document.addEventListener('click',function(e){var g=e.target.closest('#tGrid [data-tg]');if(g){tOpen(+g.dataset.tg);return}if(e.target.closest('[data-tsh-x]'))tClose();if(e.target.closest('#tShIn a'))setTimeout(tClose,50)});
 tB.goTo=function(){};
+/* مزمار داود داخل التطبيق (طلب طلال 4 ديسمبر): كل الجولات من السادس للثالث الإعدادي مع التكريم والتوثيق والصور، من نفس بيانات ملف التلاوة (MZDOCS في tilawa-file.html) */
+var MZ=null;
+function mzLoad(cb){if(MZ)return cb(MZ);fetch(RT+'tilawa-file.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){
+  var a=t.indexOf('var VIDS='),b=t.indexOf('function vcard(');if(a<0||b<0)throw 0;
+  MZ=(new Function(t.slice(a,b)+';return {docs:MZDOCS,vids:VIDS};'))();cb(MZ)}).catch(function(){cb(null)})}
+var MZG=[[6,'السادس الابتدائي',['mz-r1','mz-k1']],[7,'الأول الإعدادي',['mz-r2','mz-win2']],[8,'الثاني الإعدادي',['mz-r3','mz-win3']],[9,'الثالث الإعدادي',['mz-r4','mz-win4']]];
+function mzEsc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mzDoc(d){return '<div class="mzd'+(d.win?' win':'')+'"><h5>'+mzEsc(d.t)+'</h5>'
+  +(d.vid?'<video controls playsinline preload="none" poster="'+RT+d.vid[0]+'.jpg" src="'+RT+d.vid[0]+'.mp4"></video>':'')
+  +'<ul>'+d.kv.map(function(k){return '<li><span>'+mzEsc(k[0])+'</span><b>'+mzEsc(k[1])+'</b></li>'}).join('')+'</ul>'
+  +(d.note?'<p class="nt2">'+mzEsc(d.note)+'</p>':'')
+  +(d.img&&d.img.length?'<div class="mzs">'+d.img.map(function(u){return '<img loading="lazy" src="'+RT+u+'" alt="'+mzEsc(d.alt||'')+'" data-mzz="'+RT+u+'">'}).join('')+'</div>':'')+'</div>'}
+function mzRender(){var box=$('#tShIn #mzBox');if(!box)return;mzLoad(function(M){if(!M){box.innerHTML='<p class="nt2">تعذّر التحميل، تأكد من الاتصال وحاول مرة ثانية.</p>';return}
+  var by={};M.docs.forEach(function(d){by[d.id]=d});
+  box.innerHTML=MZG.map(function(g,i){var ds=g[2].map(function(id){return by[id]}).filter(Boolean);
+    return '<div class="mzg"><div class="mzh"><i>'+AR(i+1)+'</i><div><b>الجولة '+['الأولى','الثانية','الثالثة','الأخيرة'][i]+'</b><small>'+g[1]+'</small></div></div>'+ds.map(mzDoc).join('')+'</div>'}).join('')
+   +(by['mz-k2']?'<div class="mzg"><div class="mzh"><i>★</i><div><b>حفل التكريم</b><small>الأول والثاني والثالث الإعدادي</small></div></div>'+mzDoc(by['mz-k2'])+'</div>':'')})}
+document.addEventListener('click',function(e){var z=e.target.closest('[data-mzz]');if(z){var o=document.createElement('div');o.className='mzlb';o.innerHTML='<img src="'+z.dataset.mzz+'" alt="">';o.addEventListener('click',function(){o.parentNode.removeChild(o)});scr.appendChild(o);return}});
+
 function magPages(arr){return arr.map(function(s,k){return {n:k===0?'الغلاف':'صفحة '+AR(k+1),h:'<div class="mgpg"><img src="jadid/i/'+s+'.jpg" alt="صفحة من المجلة"></div>'}})}
 var MAG={'2':magPages(['m2-1','m2-2','m2-3','m2-4','m2-5']),'1':magPages(['m1-1','m1-2'])};
 var mB=Book($('#mBook'),'#mNav','#mDots','#mPgN',function(p){magLazy(p)});
