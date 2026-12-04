@@ -851,7 +851,7 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
   <h2 class="gold">قسم التربية الإسلامية</h2>
   <p>مدرسة ابن رشد الإعدادية للبنين · المنطقة التعليمية (٣) · مملكة البحرين.<br>الموقع مصمم للجوال: امسح الرمز بكاميرا جوالك، أو تصفّح هنا مباشرة.</p>
   <img src="img/qr.png" alt="رمز الموقع" style="width:170px;border-radius:16px;background:#fff;padding:10px">
-  <div class="nbtn"><button id="replay">أعد مشهد الدخول</button><a href="site.html" style="font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid rgba(233,180,76,.5);color:var(--gold2);text-decoration:none">النسخة الكلاسيكية</a></div>
+  <div class="nbtn"><a href="site.html" style="font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid rgba(233,180,76,.5);color:var(--gold2);text-decoration:none">النسخة الكلاسيكية</a></div>
  </aside>
 
  <div class="phone"><div class="screen" id="scr">
@@ -1162,6 +1162,7 @@ var NAV={p:[['home','home','الرئيسية'],['grades','grade','ابني'],['s
  t:[['home','home','الرئيسية'],['tawthiq','print','التوثيق'],['tilawa','quran','التلاوة'],['news','mag','المجلة']]};
 var role='p',cur='splash',hist=[],tP=null;
 /* ---------- router: every page has its own address, so the phone's back button, reloads and returning from a PDF, a game or the mushaf land exactly where the visitor was ---------- */
+function lsRole(){try{return localStorage.getItem('isl-role')}catch(e){return null}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
 var VIEWS=['home','grades','journey','tilawa','arcade','news','study','res','contact','rukn','tawthiq'];
 var OLDMAP={review:['res','review'],twin:['res','twin'],answers:['res','answers'],exam:['study'],dars:['res','dars'],tilawa:['res','tila'],magazine:['news'],games:['arcade']};
@@ -1259,7 +1260,7 @@ document.addEventListener('click',function(e){
  if(e.target.closest('[data-back]')){rBack();return}
  if(e.target.closest('#bell')){SND.play('bell');$('#sheet').classList.add('on');$('#shade').classList.add('on');annSeenAll();return}
  if(e.target.closest('#shade')){$('#sheet').classList.remove('on');$('#shade').classList.remove('on');return}
- if(e.target.closest('#swap')){setRole(role==='s'?'p':'s');var h=$('#home');h.classList.remove('on');setTimeout(function(){h.classList.add('on');moveP()},60);return}
+ if(e.target.closest('#swap')){setRole(role==='s'?'p':'s');ss('role',role);try{localStorage.setItem('isl-role',role)}catch(e){}var h=$('#home');h.classList.remove('on');setTimeout(function(){h.classList.add('on');moveP()},60);return}
  if(e.target.closest('#showG')){showG(true);return}
  if(e.target.closest('#altG')){showG(!fullNow);return}
  if(e.target.closest('#replay')){replay();return}
@@ -1966,8 +1967,7 @@ function gate(){var gt=$('#gate');gt.hidden=false;gt.addEventListener('click',fu
 if(H0==='mualim'||/mualim/.test(Q)){setRole('t');ss('role','t');start(null)}
 else if(T0){setRole(ss('role')||'p');start(T0)}
 else if(H0&&!RT){location.replace(OLD+location.hash)}
-else if(ss('in')){setRole(ss('role')||'p');start(null)}
-else gate();
+else{setRole(ss('role')||lsRole()||'p');start(null)}
 
 /* ===== الطبقة السينمائية (CIN): كل أيقونة تفتح كإعلان موشن ===== */
 var CIN=(function(){
