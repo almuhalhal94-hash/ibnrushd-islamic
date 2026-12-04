@@ -496,6 +496,47 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
 .qq small,.aa small{display:block;font-size:11px;color:var(--gold)}
 .av{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#053524;font-weight:700;font-size:13px}
 .lockbox{text-align:center;padding:22px 16px;border-radius:24px;background:var(--glass);border:1px solid var(--line);display:grid;gap:10px;justify-items:center}
+/* ---------- ركن الطالب ---------- */
+.rdiv{display:flex;align-items:center;gap:10px;margin:20px 2px 12px;font-size:12px;color:var(--gold2);font-weight:700}
+.rdiv:before,.rdiv:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(233,180,76,.55),transparent)}
+.kpane{display:none}.kpane.on{display:block;animation:rise .5s var(--ease)}
+.ykhero,.jlhero{position:relative;overflow:hidden;text-align:center;padding:22px 16px 18px;border-radius:26px;margin-bottom:12px;background:radial-gradient(120% 90% at 50% 0,rgba(255,211,107,.28),transparent 65%),linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(233,180,76,.45)}
+.ykhero h3,.jlhero h3{font-size:34px;line-height:1.2;background:linear-gradient(180deg,#fffaf0,#fff2c8 45%,#e9b44c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ykhero p,.jlhero p{font-size:13px;color:var(--mut);line-height:1.8;margin-top:4px}
+.ykhero .ykayah{color:var(--gold2);font-size:15px;font-family:var(--f-disp)}.ykayah small{font-size:11px;color:var(--mut);font-family:inherit}
+.yklamp{width:56px;height:84px;display:block;margin:0 auto 4px;transform-origin:30px 2px;animation:swing 4s ease-in-out infinite;--sw:4deg;filter:drop-shadow(0 0 16px rgba(255,211,107,.55))}
+.yklamp .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}.yklamp .halo{animation:hal 2.4s ease-in-out infinite}
+.ykstar{position:absolute;width:6px;height:6px;background:#fff2c8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 3s ease-in-out infinite}
+.ykstar.s1{top:18px;inset-inline-start:24px}.ykstar.s2{top:50px;inset-inline-end:30px;animation-delay:1s}.ykstar.s3{top:96px;inset-inline-start:46px;animation-delay:2s;width:4px;height:4px}
+.ykwarn{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,196,92,.16),rgba(255,196,92,.04));border:1px dashed rgba(233,180,76,.7)}
+.ykwarn b{display:block;color:var(--gold2);font-size:14px;margin-bottom:2px}.ykwarn p{font-size:12.5px;line-height:1.8;color:var(--ink)}.ykwarn u{text-decoration-color:var(--gold);text-underline-offset:4px}
+.ykwi{flex:0 0 40px;height:40px;border-radius:14px;display:grid;place-items:center;background:rgba(233,180,76,.18);color:var(--gold)}
+.ykflow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;padding:0}
+.ykflow li{position:relative;text-align:center;padding:12px 6px;border-radius:18px;background:var(--glass);border:1px solid var(--line);display:grid;gap:2px}
+.ykflow.in li{animation:rise .6s calc(var(--k)*.15s) var(--ease) backwards}
+.ykflow i{font-style:normal;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#053524;font-weight:700;font-size:13px}
+.ykflow b{font-size:13px}.ykflow small{font-size:11px;color:var(--mut)}
+.ykq{margin-bottom:10px;border-radius:20px;background:var(--glass);border:1px solid var(--line);overflow:hidden;transition:border-color .3s}
+.ykq[open]{border-color:rgba(233,180,76,.6);background:linear-gradient(170deg,rgba(233,180,76,.12),rgba(255,255,255,.03))}
+.ykq summary{list-style:none;cursor:pointer;padding:13px 14px;display:grid;gap:4px}.ykq summary::-webkit-details-marker{display:none}
+.ykq summary b{font-size:14px;line-height:1.7}.ykq summary small{font-size:11px;color:var(--mut)}
+.ykc{justify-self:start;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(233,180,76,.2);color:var(--gold2)}
+.yka{padding:0 14px 14px;display:grid;gap:8px;font-size:13px;line-height:1.9;animation:rise .45s var(--ease)}
+.yka .yksrc{font-size:11.5px;color:var(--mut);border-inline-start:2px solid var(--gold);padding-inline-start:8px}
+.yka .yksig{font-size:11.5px;color:var(--gold2);font-weight:700}
+.ykempty{text-align:center;padding:20px 14px;border-radius:20px;border:1px dashed var(--line);color:var(--mut);font-size:13px;line-height:1.8}
+.jlart{width:170px;height:96px;display:block;margin:0 auto}
+.jlart .jl1{animation:jlin 1s var(--ease) both}.jlart .jl2{animation:jlin2 1s var(--ease) both}
+.jlart .jlh{transform-box:fill-box;transform-origin:50% 60%;animation:pulse 2.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,211,107,.7))}
+.jlart .jld{animation:hop 1.4s ease-in-out infinite}.jlart .d2{animation-delay:.2s}.jlart .d3{animation-delay:.4s}
+@keyframes jlin{from{transform:translateX(-18px);opacity:0}}@keyframes jlin2{from{transform:translateX(18px);opacity:0}}
+.jlpro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.jlpro div{text-align:center;padding:12px 6px;border-radius:18px;background:var(--glass);border:1px solid var(--line);display:grid;justify-items:center;gap:3px;color:var(--gold)}
+.jlpro.in div{animation:rise .6s calc(var(--k)*.15s) var(--ease) backwards}
+.jlpro b{color:var(--ink);font-size:13px}.jlpro small{font-size:11px;color:var(--mut)}
+.jlsafe{margin-top:12px;font-size:12px;line-height:1.8;color:var(--mut);text-align:center;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.18)}
+.di .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}
+
 .lockbox p{font-size:13px;color:var(--mut);line-height:1.7}
 .lb-ic{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;background:rgba(233,180,76,.16);color:var(--gold)}
 .lb-ic svg{width:30px;height:30px}
@@ -955,7 +996,7 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
   <!-- CONTACT -->
   <section class="view" id="contact">
    <div class="sub rv"><button class="bk" data-back aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><div><h2 class="ruq gold">تواصل وردود</h2><p>رسالتك توصل لمعلم ابنك مباشرة</p></div></div>
-   <div class="seg rv" id="segC"><button class="on" data-c="msg">راسل المعلم</button><button data-c="rud">ردود القسم</button><button data-c="prv">الرد الخاص</button></div>
+   <div class="seg rv" id="segC"><button class="on" data-c="msg">راسل المعلم</button><button data-c="rud">ردود القسم</button></div>
    <div class="cpane on" data-pane="msg">
     <div class="step sr"><span class="sn">١</span>صف ابنك</div>
     <div class="chips2 sr" id="cG"><button data-g="6">السادس</button><button data-g="7" class="on">الأول</button><button data-g="8">الثاني</button><button data-g="9">الثالث</button></div>
@@ -965,18 +1006,52 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
     <div class="why sr"><b>تقدر تكتب للمعلم عن:</b><span>موعد أو زيارة</span><span>غياب أو عذر</span><span>استفسار عن درجة</span><span>اقتراح أو شكر</span></div>
    </div>
    <div class="cpane" data-pane="rud">
-    <div class="rq sr"><div class="qq"><small>ولي أمر · ١٢ أكتوبر</small>أتمنى تكون مسابقة مزمار داود مفتوحة لحضور عدد أكبر من الطلاب، مو بس ثلاثة من كل صف.</div><div class="aa"><span class="av">ق</span><div><small>رد القسم</small>شكرًا لك على اقتراحك الجميل. يسعدنا إبلاغك أن أبواب مركز واحات القرآن الكريم صارت مفتوحة لجميع الطلاب، المترشّحين وغير المترشّحين، لحضور جولات المسابقة والاستماع والتشجيع.</div></div></div>
-    <div class="rq sr"><div class="qq"><small>ولية أمر · ١١ أكتوبر</small>أشكركم على هذا الموقع المفيد. صرت أتابع دروس ولدي ودرجاته وأتواصل مع معلمه.</div><div class="aa"><span class="av">ق</span><div><small>رد القسم</small>جزاكم الله خيرًا، ودعمكم هو اللي يخلينا نطوّر أكثر.</div></div></div>
-    <a class="cta sr" href="{{RT}}rudud.html" style="text-decoration:none;margin-bottom:14px">صفحة ردود القسم</a>
-    <div class="rq sr"><div class="qq"><small>سؤال متكرر</small>شلون ولدي يعوّض درجة التسميع؟</div><div class="aa"><span class="av">ق</span><div><small>رد القسم</small>الفرصة متاحة: يجهّز المقطع ويتفق مع معلم المادة في أقرب حصة، وتُرصد درجته بعدها وتظهر في «درجاتي».</div></div></div>
-   </div>
-   <div class="cpane" data-pane="prv">
     <div class="lockbox sr">
      <div class="lb-ic lv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path class="ppr" d="M8 10V7a4 4 0 0 1 8 0v3"/><circle class="btn" cx="12" cy="15" r="1.3" fill="currentColor"/></svg></div>
-     <b>رد المعلم على رسالتك</b>
-     <p>في صفحة «ردود القسم» اكتب الرقم الشخصي لابنك (٩ أرقام) ويطلع لك الرد. الرد محمي، وما يشوفه إلا من معه الرقم.</p>
+     <b>أرسلت رسالة؟ ردّك الخاص هنا</b>
+     <p>اكتب الرقم الشخصي لابنك (٩ أرقام) ويطلع لك رد المعلم على رسالتك. الرد محمي، وما يشوفه إلا من معه الرقم.</p>
      <a class="cta" href="{{RT}}rudud.html" style="text-decoration:none">افتح ردك بالرقم الشخصي</a>
     </div>
+    <div class="rdiv sr"><span>ردود عامة نعتز بها</span></div>
+    <div class="rq sr"><div class="qq"><small>ولي أمر · ١٢ أكتوبر</small>أتمنى تكون مسابقة مزمار داود مفتوحة لحضور عدد أكبر من الطلاب، مو بس ثلاثة من كل صف.</div><div class="aa"><span class="av">ق</span><div><small>رد القسم</small>شكرًا لك على اقتراحك الجميل. يسعدنا إبلاغك أن أبواب مركز واحات القرآن الكريم صارت مفتوحة لجميع الطلاب، المترشّحين وغير المترشّحين، لحضور جولات المسابقة والاستماع والتشجيع.</div></div></div>
+    <div class="rq sr"><div class="qq"><small>ولية أمر · ١١ أكتوبر</small>أشكركم على هذا الموقع المفيد. صرت أتابع دروس ولدي ودرجاته وأتواصل مع معلمه.</div><div class="aa"><span class="av">ق</span><div><small>رد القسم</small>جزاكم الله خيرًا، ودعمكم هو اللي يخلينا نطوّر أكثر.</div></div></div>
+    <div class="rq sr"><div class="qq"><small>سؤال متكرر</small>شلون ولدي يعوّض درجة التسميع؟</div><div class="aa"><span class="av">ق</span><div><small>رد القسم</small>الفرصة متاحة: يجهّز المقطع ويتفق مع معلم المادة في أقرب حصة، وتُرصد درجته بعدها وتظهر في «درجاتي».</div></div></div>
+   </div>
+   </section>
+
+  <!-- RUKN: ركن الطالب (يستفتونك + جلسة مع معلمي) -->
+  <section class="view" id="rukn">
+   <div class="sub rv"><button class="bk" data-back aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><div><h2 class="ruq gold">ركن الطالب</h2><p>اسأل بلا حرج، وتكلّم مع معلمك</p></div></div>
+   <div class="seg rv" id="segK"><button class="on" data-k="yas">يستفتونك</button><button data-k="jal">جلسة مع معلمي</button></div>
+   <div class="kpane on" data-kp="yas">
+    <div class="ykhero sr">
+     <span class="ykstar s1"></span><span class="ykstar s2"></span><span class="ykstar s3"></span>
+     <svg class="yklamp" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 2v10" stroke="#e9b44c" stroke-width="2"/><path d="M20 14h20l-3 8H23z" fill="#e9b44c"/><path d="M18 24h24c3 14 3 30 0 44H18c-3-14-3-30 0-44z" fill="rgba(255,226,154,.12)" stroke="#e9b44c" stroke-width="2"/><circle class="halo" cx="30" cy="46" r="14" fill="#ffd36b" opacity=".35"/><path class="fl" d="M30 34c6 6 7 12 0 19-7-7-6-13 0-19z" fill="#ffe8a8"/><path d="M22 70h16l-2 8H24z" fill="#e9b44c"/></svg>
+     <h3 class="ruq">يستفتونك</h3>
+     <p class="ykayah">﴿ فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ ﴾ <small>[النحل: ٤٣]</small></p>
+     <p>عندك سؤال في دينك أو درسك محيّرك؟ اسأل بدون اسمك، ونبحث لك عن الجواب.</p>
+    </div>
+    <div class="ykwarn sr"><span class="ykwi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span><div><b>تنبيه قبل ما تسأل</b><p>قسم التربية الإسلامية <u>ليس جهة فتوى</u>. نحن نبحث لك عن الجواب من كلام أهل العلم الموثوقين، ونوضح لك المسألة بأسلوب سهل، وخاصة ما يتصل بدروس المنهج. وللمسائل الشخصية الدقيقة يُرجع إلى جهات الفتوى المعتمدة.</p></div></div>
+    <ol class="ykflow sr"><li style="--k:0"><i>١</i><b>اسأل</b><small>بدون اسمك</small></li><li style="--k:1"><i>٢</i><b>نبحث لك</b><small>من كلام أهل العلم</small></li><li style="--k:2"><i>٣</i><b>ننشر الجواب</b><small>هنا للجميع بلا أسماء</small></li></ol>
+    <a class="cta sr" href="https://tally.so/r/5X1PpZ" target="_blank" rel="noopener" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/></svg>اكتب سؤالك</a>
+    <div class="rdiv sr"><span>أسئلة أُجيب عنها</span></div>
+    <div class="chips2 sr" id="ykCat"></div>
+    <div id="ykList"></div>
+   </div>
+   <div class="kpane" data-kp="jal">
+    <div class="jlhero sr">
+     <svg class="jlart" viewBox="0 0 160 90" aria-hidden="true"><path class="jl1" d="M18 80V52a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v8H26v20M50 60v20" fill="none" stroke="#e9b44c" stroke-width="3" stroke-linecap="round"/><path class="jl2" d="M142 80V52a8 8 0 0 0-8-8h-16a8 8 0 0 0-8 8v8h24v20M110 60v20" fill="none" stroke="#e9b44c" stroke-width="3" stroke-linecap="round"/><path class="jlh" d="M80 50c-6-7-16-2-12 6l12 11 12-11c4-8-6-13-12-6z" fill="#ffd36b"/><circle class="jld d1" cx="66" cy="30" r="3" fill="#fff2c8"/><circle class="jld d2" cx="80" cy="24" r="3" fill="#fff2c8"/><circle class="jld d3" cx="94" cy="30" r="3" fill="#fff2c8"/></svg>
+     <h3 class="ruq">جلسة مع معلمي</h3>
+     <p>مثل الساعات المكتبية في الجامعة: وقت خاص لك مع معلمك، وجهًا لوجه، بعيد عن زحمة الحصة.</p>
+    </div>
+    <div class="jlpro sr"><div style="--k:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>سرية</b><small>بينك وبين معلمك</small></div><div style="--k:1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/></svg><b>وجهًا لوجه</b><small>في المدرسة بهدوء</small></div><div style="--k:2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><b>بلا حرج</b><small>أي موضوع يهمك</small></div></div>
+    <div class="why sr"><b>تقدر تكلم معلمك عن:</b><span>سؤال في الدرس</span><span>إشكال ديني</span><span>مضايقة أو تنمّر</span><span>أمر شخصي</span><span>فكرة أو طموح</span></div>
+    <div class="step sr"><span class="sn">١</span>صفك</div>
+    <div class="chips2 sr" id="kG"><button data-g="6">السادس</button><button data-g="7" class="on">الأول</button><button data-g="8">الثاني</button><button data-g="9">الثالث</button></div>
+    <div class="step sr"><span class="sn">٢</span>شعبتك</div>
+    <div class="chips2 sr" id="kS"></div>
+    <div class="tcard sr" id="ktcard"></div>
+    <p class="jlsafe sr">كلامك سري، إلا إذا كان فيه خطر عليك، نخبر الأخصائي الاجتماعي عشان نحميك.</p>
    </div>
   </section>
 
@@ -1056,11 +1131,12 @@ var IC={
  study:S+'<g class="fpg"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/></g><path class="ck" d="M8.5 14l2.2 2.2L15 12"/></svg>',
  openday:S+'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path class="ck" d="M8.5 15l2.2 2.2L15.5 13"/></svg>',
  print:S+'<path class="ppr" d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/><circle cx="17.5" cy="12" r=".8" fill="currentColor"/></svg>',
+ lamp:S+'<path d="M9 3h6"/><path d="M12 3v2"/><path d="M7 9a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0z"/><path class="fl" d="M12 10c1.4 1.3 1.6 2.7 0 4.2-1.6-1.5-1.4-2.9 0-4.2z" fill="currentColor" stroke="none"/><path d="M9 21h6"/></svg>',
  home:S.replace('width="26" height="26"','width="22" height="22"')+'<path class="rf" d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>'
 };
 var DOORS={
- p:[['/yawm/','openday','اليوم المفتوح','تقرير ابنك كامل برقمه الشخصي، واطبعه من جوالك','wide goldd','جديد'],['grades','grade','درجات ابني','الاختبار والتسميع والملاحظة',''],['journey','path','وين وصلنا؟','الدرس والعرض أسبوع بأسبوع',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات والإجابات',''],['contact','chat','تواصل وردود','راسل المعلم وشوف رده',''],['tilawa','quran','ملف التلاوة','المصحف، التسميع، مزمار داود، حملة كتاب الله، واحات القرآن','wide'],['news','mag','المجلة والأنشطة','المجلة والمرئيات',''],['arcade','game','صالة الألعاب','وش يراجع ابنك وهو يلعب','','جديد']],
- s:[['journey','path','دروسي','الدرس والعرض والاستماع',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات',''],['tilawa','quran','ملف التلاوة','مصحف وتسميع ومسابقات',''],['arcade','game','صالة الألعاب','٤ ألعاب تراجع فيها',''],['grades','grade','درجاتي','برقمك الشخصي',''],['news','news','المجلة والأنشطة','قلّب المجلة وشوف المرئيات',''],['contact','chat','اسأل معلمك','راسله وشوف رده','wide']],
+ p:[['/yawm/','openday','اليوم المفتوح','تقرير ابنك كامل برقمه الشخصي، واطبعه من جوالك','wide goldd','جديد'],['grades','grade','درجات ابني','الاختبار والتسميع والملاحظة',''],['journey','path','وين وصلنا؟','الدرس والعرض أسبوع بأسبوع',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات والإجابات',''],['contact','chat','تواصل وردود','راسل المعلم وشوف رده',''],['rukn','lamp','ركن الطالب','يستفتونك، وجلسة مع معلمك','wide','جديد'],['tilawa','quran','ملف التلاوة','المصحف، التسميع، مزمار داود، حملة كتاب الله، واحات القرآن','wide'],['news','mag','المجلة والأنشطة','المجلة والمرئيات',''],['arcade','game','صالة الألعاب','وش يراجع ابنك وهو يلعب','','جديد']],
+ s:[['journey','path','دروسي','الدرس والعرض والاستماع',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات',''],['tilawa','quran','ملف التلاوة','مصحف وتسميع ومسابقات',''],['arcade','game','صالة الألعاب','٤ ألعاب تراجع فيها',''],['grades','grade','درجاتي','برقمك الشخصي',''],['news','news','المجلة والأنشطة','قلّب المجلة وشوف المرئيات',''],['rukn','lamp','ركن الطالب','يستفتونك: اسأل عن اللي محيّرك · وجلسة مع معلمي','wide goldd','جديد']],
  t:[['tawthiq','print','اطبع التوثيق','ملف إنجازاتنا بالصور والشارة، جاهز لو طلبته الوزارة','wide goldd','للمعلمين'],['tilawa','quran','ملف التلاوة','الأبواب الخمسة',''],['news','mag','المجلة والأنشطة','العددان والمرئيات',''],['study','study','المذاكرة والاختبار','المواضيع والمذكرات',''],['contact','chat','تواصل وردود','رسائل أولياء الأمور',''],['arcade','game','صالة الألعاب','٤ ألعاب','wide']]
 };
 var NAV={p:[['home','home','الرئيسية'],['grades','grade','ابني'],['study','study','المذاكرة'],['contact','chat','تواصل']],
@@ -1069,7 +1145,7 @@ var NAV={p:[['home','home','الرئيسية'],['grades','grade','ابني'],['s
 var role='p',cur='splash',hist=[],tP=null;
 /* ---------- router: every page has its own address, so the phone's back button, reloads and returning from a PDF, a game or the mushaf land exactly where the visitor was ---------- */
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
-var VIEWS=['home','grades','journey','tilawa','arcade','news','study','res','contact','tawthiq'];
+var VIEWS=['home','grades','journey','tilawa','arcade','news','study','res','contact','rukn','tawthiq'];
 var OLDMAP={review:['res','review'],twin:['res','twin'],answers:['res','answers'],exam:['study'],dars:['res','dars'],tilawa:['res','tila'],magazine:['news'],games:['arcade']};
 function parse(h){var a=String(h||'').replace(/^#\/?/,'').split('/');if(!a[0])return null;var m=(a[0]==='tilawa'&&a.length>1)?null:OLDMAP[a[0]];if(m)a=m.concat(a.slice(1).length?a.slice(1):[]);
  if(VIEWS.indexOf(a[0])<0)return null;var o={v:a[0]};if(o.v==='res'){o.m=/^(review|twin|answers|dars|tila)$/.test(a[1])?a[1]:'review';o.g=/^[6-9]$/.test(a[2])?a[2]:(ss('g')||'7')}if(o.v==='tilawa'&&/^\d$/.test(a[1]))o.p=+a[1];return o}
@@ -1351,6 +1427,7 @@ var GXC={journey:{ic:'path',w:['نزول القرآن الكريم','الإيم�
  contact:{ic:'chat',w:['موعد','سؤال','شكرًا','غياب','اقتراح','استفسار','زيارة','جزاكم الله خيرًا','رد المعلم']},
  arcade:{ic:'game',w:['سؤال','+١٠٠','سهم','جسر','سلّم','كرة','أحسنت','مستوى ٢','+٥٠','فوز']},
  news:{ic:'mag',w:['الصدّيق','الفاروق','العدد ١','العدد ٢','مزمار داود','واحات القرآن','حملة كتاب الله','مشروع الشهر','قصة مصوّرة']},
+ rukn:{ic:'lamp',w:['يستفتونك','سؤال','محيّرني','أهل العلم','جلسة','معلمي','وجهًا لوجه','سرية','ثقة','بلا حرج']},
  tawthiq:{ic:'print',w:['مزمار داود','الفعاليات','المجلات','الصور','الشهادات','التكريم','الاعتماد','الشارة']}};
 var GX=(function(){var cv=$('#gx'),c=cv.getContext('2d'),d=1,cache={},job=null;
  function rs(){d=Math.min(2,devicePixelRatio||1);cv.width=scr.offsetWidth*d;cv.height=scr.offsetHeight*d}
@@ -1399,7 +1476,7 @@ var GX=(function(){var cv=$('#gx'),c=cv.getContext('2d'),d=1,cache={},job=null;
    run({words:words,pts:shuf(pts),box:{x:r.l,y:r.t,w:r.w,h:r.h},into:null,ring:true,done:null})}}
 })();
 /* ---------- v3: hero icons on inner pages ---------- */
-var HIC={grades:'grade',journey:'path',tilawa:'quran',arcade:'game',news:'mag',contact:'chat',tawthiq:'print',study:'study',res:'study'};
+var HIC={grades:'grade',journey:'path',tilawa:'quran',arcade:'game',news:'mag',contact:'chat',rukn:'lamp',tawthiq:'print',study:'study',res:'study'};
 Object.keys(HIC).forEach(function(id){var sb=$('#'+id+' .sub');if(sb&&!$('.hic',sb)){var h=document.createElement('span');h.className='hic lv';h.innerHTML=IC[HIC[id]];sb.appendChild(h)}});
 document.addEventListener('pointerdown',function(e){var t=e.target.closest('.hic,.rs,.lacts button,.vd,.lb-ic,.tip');if(!t)return;var lv=t.classList.contains('lv')?t:$('.lv',t);if(lv){lv.classList.remove('hit');void lv.offsetWidth;lv.classList.add('hit');setTimeout(function(){lv.classList.remove('hit')},950)}});
 /* ---------- v3: study ---------- */
@@ -1433,6 +1510,29 @@ renderC();
 $('#cG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#cG button').forEach(function(x){x.classList.toggle('on',x===b)});cg=+b.dataset.g;cs=1;renderC()});
 $('#cS').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cs=+b.dataset.s;renderC()});
 $('#segC').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#contact .cpane').forEach(function(p){p.classList.toggle('on',p.dataset.pane===b.dataset.c)});watch($('#contact'))});
+/* ---------- ركن الطالب: يستفتونك (أجوبة منشورة بلا أسماء) + جلسة مع معلمي ---------- */
+function openRk(k){var b=$('#segK [data-k="'+k+'"]');if(b)b.click()}
+$('#segK').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#rukn .kpane').forEach(function(p){p.classList.toggle('on',p.dataset.kp===b.dataset.k)});watch($('#rukn'))});
+var kg=7,ks=1;
+function renderK(){$('#kS').innerHTML=[1,2,3,4].map(function(n){return '<button data-s="'+n+'" class="'+(n===ks?'on':'')+'">'+GNM[kg]+' / '+AR(n)+'</button>'}).join('');
+ var t=tOf(kg,ks),tc=$('#ktcard');if(!t)return;tc.classList.remove('pop');void tc.offsetWidth;tc.classList.add('pop');
+ var u='https://tally.so/r/dbxekd?saff='+encodeURIComponent(GNM[kg]+' / '+AR(ks))+'&shuba='+ks+'&muallim='+encodeURIComponent(t.name);
+ tc.innerHTML='<div class="tr1"><span class="tav">'+t.name.replace('أ. ','').charAt(0)+'</span><div><small>معلمك في '+GNM[kg]+' / '+AR(ks)+'</small><b>'+t.name+'</b><small>'+t.role+'</small></div></div><a class="cta" style="text-decoration:none" target="_blank" rel="noopener" href="'+u+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>اطلب جلسة مع أستاذ '+t.name.split(' ')[1]+'</a><small style="text-align:center">طلبك سري، ومعلمك يحدد معك الموعد في المدرسة</small>'}
+renderK();
+$('#kG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#kG button').forEach(function(x){x.classList.toggle('on',x===b)});kg=+b.dataset.g;ks=1;renderK()});
+$('#kS').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ks=+b.dataset.s;renderK()});
+var YK=[],ykF='';
+function ykE(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ykR(){var cats=[];YK.forEach(function(x){if(x.cat&&cats.indexOf(x.cat)<0)cats.push(x.cat)});
+ $('#ykCat').innerHTML=cats.length>1?['<button data-c="" class="'+(ykF?'':'on')+'">الكل</button>'].concat(cats.map(function(c){return '<button data-c="'+ykE(c)+'" class="'+(ykF===c?'on':'')+'">'+ykE(c)+'</button>'})).join(''):'';
+ var L=YK.filter(function(x){return !ykF||x.cat===ykF});
+ $('#ykList').innerHTML=L.length?L.map(function(x){return '<details class="ykq sr"><summary>'+(x.cat?'<span class="ykc">'+ykE(x.cat)+'</span>':'')+'<b>'+ykE(x.q)+'</b><small>'+(x.g?'سؤال من طالب في الصف '+ykE(x.g):'سؤال من طالب')+(x.date?' · '+ykE(x.date):'')+'</small></summary><div class="yka"><p>'+ykE(x.a).replace(/\n/g,'<br>')+'</p>'+(x.src?'<span class="yksrc">المرجع: '+ykE(x.src)+'</span>':'')+'<span class="yksig">قسم التربية الإسلامية، المعلم الأول أ. يعقوب بوجيري</span></div></details>'}).join('')
+  :'<div class="ykempty sr">هنا تُنشر الأجوبة بدون أسماء، عشان يستفيد منها الجميع.<br><b style="color:var(--gold2)">كن أول من يسأل</b></div>';
+ watch($('#rukn'))}
+$('#ykCat').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ykF=b.dataset.c;ykR()});
+document.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('ykq')&&e.target.open&&window.SND)SND.play('msg',.5)},true);
+fetch(RT+'data/yastaftunak.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(d){YK=(d&&d.items)||[];ykR()}).catch(function(){ykR()});
+
 function openPane(c){var b=$('#segC [data-c="'+c+'"]');if(b)b.click()}
 if(0)$('#openR').addEventListener('click',function(){var ps=$$('#pin i'),k=0;$('#reply').classList.remove('on');ps.forEach(function(p){p.classList.remove('f')});
  (function f(){if(k<ps.length){ps[k++].classList.add('f');setTimeout(f,70)}else{$('#reply').classList.add('on');SND.play('msg');var c=rel($('#reply'));FX.spark(c.l+c.w/2,c.t+20,22)}})()});
@@ -1441,7 +1541,7 @@ if(0)$('#openR').addEventListener('click',function(){var ps=$$('#pin i'),k=0;$('
 if(0)$('#slides').addEventListener('click',function(){SND.play('flick');var top=SL[sk];top.classList.add('fly');setTimeout(function(){top.classList.remove('fly');sk=(sk+1)%SL.length;layS()},380)});
 /* ---------- v3: assistant (same rules as assistant.js on the site, free, no AI) ---------- */
 var fab=$('#fab'),asst=$('#asst'),ach=$('#achat'),started=false;
-var GO={rudud:['ردود القسم',function(){go('contact');setTimeout(function(){openPane('rud')},400)}],msg:['راسل المعلم',function(){go('contact');setTimeout(function(){openPane('msg')},400)}],prv:['الرد الخاص',function(){location.href=RT+'rudud.html'}],
+var GO={rudud:['ردود القسم',function(){go('contact');setTimeout(function(){openPane('rud')},400)}],msg:['راسل المعلم',function(){go('contact');setTimeout(function(){openPane('msg')},400)}],prv:['ردّك الخاص',function(){location.href=RT+'rudud.html'}],yas:['يستفتونك',function(){go('rukn');setTimeout(function(){openRk('yas')},400)}],jal:['جلسة مع معلمي',function(){go('rukn');setTimeout(function(){openRk('jal')},400)}],
  grades:['درجاتي',function(){go('grades')}],tilawa:['ملف التلاوة',function(){go('tilawa')}],study:['المذاكرة والاختبار',function(){go('study')}],journey:['وين وصلنا',function(){go('journey')}],news:['الأنشطة والمجلة',function(){go('news')}],arcade:['صالة الألعاب',function(){go('arcade')}]};
 function nz(s){return String(s).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).toLowerCase()}
 var WRD=[['سادس',6],['سابع',7],['اول',7],['ثامن',8],['ثاني',8],['تاسع',9],['ثالث',9]];
@@ -1449,7 +1549,9 @@ function clsOf(n){var m=n.match(/([6-9])\s*[\/\\\-–]\s*([1-9])/);if(m)return[+
  var d=n.match(/(?:^|[^\d])([1-9])(?!\d)/g);if(g&&d){var x=d.map(function(v){return +v.replace(/\D/g,'')}).filter(function(v){return v!==g||d.length===1});if(x.length)return[g,x[x.length-1]]}if(g)return[g,0];return null}
 function tList(){return TCH.map(function(t){return '• '+t.name+': '+t.cls.map(function(c){return GNM[c[0]]+' / '+AR(c[1])}).join('، ')}).join('\n')}
 function ans(q){var n=nz(q),c=clsOf(n);
- if(/(^|\s)(رد|ردود|الرد|جواب)(\s|$|؟|\?)|ما ردو|ما رد|استفسار/.test(n))return['ردود المعلمين على استفساراتكم في «الرد الخاص»: اكتب الرقم الشخصي لابنك (٩ أرقام) ويطلع لك الرد. الرد محمي، وما يشوفه إلا من معه الرقم.\nوالردود العامة في «ردود القسم».',['prv','rudud']];
+ if(/فتو|فتاو|يستفتون|حلال|حرام|يجوز|حكم |مسال|محير|سوال ديني|سؤال ديني/.test(n))return['«يستفتونك» في ركن الطالب: اكتب سؤالك بدون اسمك، ونبحث لك عن الجواب من كلام أهل العلم، وننشره في الموقع بصيغة عامة.\nتنبيه: القسم ليس جهة فتوى، وإنما يوضح المسألة وينقل كلام أهل العلم.',['yas']];
+ if(/جلسه|اجلس|انفراد|تنمر|يتنمر|مضايق|خاص مع|سر|سري/.test(n))return['«جلسة مع معلمي» في ركن الطالب: تختار صفك وشعبتك، وتطلب جلسة وجهًا لوجه مع معلمك بسرية.',['jal']];
+ if(/(^|\s)(رد|ردود|الرد|جواب)(\s|$|؟|\?)|ما ردو|ما رد|استفسار/.test(n))return['ردود المعلمين على استفساراتكم في «ردود القسم»: اكتب الرقم الشخصي لابنك (٩ أرقام) ويطلع لك الرد. الرد محمي، وما يشوفه إلا من معه الرقم.\nوالردود العامة في «ردود القسم».',['prv','rudud']];
  if(c&&/معلم|مدرس(?!ه)|استاذ|صف|فصل|شعب|[6-9]\s*[\/\\\-]/.test(n)){if(c[1]){var t=tOf(c[0],c[1]);if(t)return['معلم التربية الإسلامية للصف '+GNM[c[0]]+' / '+AR(c[1])+' هو '+t.name+'.\nتقدر تراسله من «راسل المعلم».',['msg']];return['ما لقيت هالشعبة عندي. هذي صفوف القسم ومعلموها:\n'+tList(),['msg']]}
   var ts=TCH.filter(function(t){return t.cls.some(function(x){return x[0]==c[0]})});return['معلمو الصف '+GNM[c[0]]+':\n'+ts.map(function(t){return '• '+t.name+': الشعب '+t.cls.filter(function(x){return x[0]==c[0]}).map(function(x){return AR(x[1])}).join('، ')}).join('\n')+'\nقل لي الشعبة وأحدد لك المعلم.',[]]}
  if(/معلم|مدرس(?!ه)|استاذ/.test(n)&&!/موعد|مقابل|راسل|تواصل|كلم|زياره|ازور/.test(n))return['معلمو القسم وصفوفهم:\n'+tList()+'\n\nاكتب صف ابنك وشعبته (مثل ٨/٣) وأحدد لك معلمه.',['msg']];
@@ -1463,7 +1565,7 @@ function ans(q){var n=nz(q),c=clsOf(n);
  if(/لعب|العاب|لعبه/.test(n))return['«صالة الألعاب» فيها ٤ ألعاب، أسئلتها من مذكرة ابنك. العبها معه وتعرف وش فهم من الدرس.',['arcade']];
  if(/نشاط|انشطه|فعاليه|مجله|فيديو|مرئي/.test(n))return['المجلة الشهرية والمرئيات وأنشطة القسم في «المجلة والأنشطة».',['news']];
  if(/غياب|غايب|مريض|عذر|تاخر|سفر/.test(n))return['سلامته. بلّغ معلمه من «راسل المعلم»، واكتب اسم الطالب وصفه وأيام الغياب.',['msg']];
- if(/راسل|تواصل|رساله|واتس|ايميل|شكوي|اقتراح/.test(n))return['أسهل طريقة «راسل المعلم»: تختار الصف والشعبة ويطلع لك المعلم، وتكتب رسالتك في أقل من دقيقة.\nوتلقى رده في «الرد الخاص» بالرقم الشخصي لابنك.',['msg','prv']];
+ if(/راسل|تواصل|رساله|واتس|ايميل|شكوي|اقتراح/.test(n))return['أسهل طريقة «راسل المعلم»: تختار الصف والشعبة ويطلع لك المعلم، وتكتب رسالتك في أقل من دقيقة.\nوتلقى رده في «ردود القسم» بالرقم الشخصي لابنك.',['msg','prv']];
  if(/السلام|سلام|مرحب|هلا|صباح|مساء/.test(n))return['وعليكم السلام ورحمة الله، حياك الله. اسألني عن معلم ابنك، الدرجات، الاختبار، الحفظ، أو موعد مع المعلم.',[]];
  if(/شكر|يعطيك|مشكور|جزاك|تسلم/.test(n))return['وإياك، في خدمتك أي وقت.',[]];
  return null}
@@ -1826,7 +1928,7 @@ var CIN=(function(){
  /* لون لكل صفحة: [الأساس، الفاتح، الغامق، لون التذهيب] */
  var PC={home:['#0b7350','#1d9a6c','#03241a','#e9b44c'],grades:['#1e4fd8','#4f7dff','#0a1f5c','#9cc0ff'],journey:['#d8641e','#ff9a4a','#5a2108','#ffd08a'],
   tilawa:['#0b7350','#22a678','#03241a','#e9b44c'],arcade:['#6f35d6','#9d6bff','#25105a','#d6bcff'],news:['#8c1d3a','#c23a5c','#360714','#f3c06b'],
-  study:['#0f8f89','#2cc4bc','#053b39','#a6fff6'],res:['#3b3fb6','#6a6ef0','#14164a','#c7c9ff'],contact:['#d9483a','#ff7b67','#5c140d','#ffd2a6'],tawthiq:['#a87a1c','#e0b048','#3d2a06','#fff2c8']};
+  study:['#0f8f89','#2cc4bc','#053b39','#a6fff6'],res:['#3b3fb6','#6a6ef0','#14164a','#c7c9ff'],contact:['#d9483a','#ff7b67','#5c140d','#ffd2a6'],rukn:['#1f3f78','#4a78c9','#0a1630','#ffdf9a'],tawthiq:['#a87a1c','#e0b048','#3d2a06','#fff2c8']};
  Object.keys(PC).forEach(function(id){var v=document.getElementById(id);if(v&&id!=='home'){v.dataset.pc=1;v.style.setProperty('--pc',PC[id][0]);v.style.setProperty('--pcg',PC[id][3])}});
 
  /* ---- الصوت (الانتقال رقم ٣ اللي اختاره أ. طلال) يتبع زر الصوت في الموقع ---- */
