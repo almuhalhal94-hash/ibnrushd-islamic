@@ -1,0 +1,26 @@
+name: الفحص اليومي للموقع
+# يفحص الموقع المنشور كل يوم (٥ الفجر بتوقيت البحرين) وبعد كل نشر: كل باب وزر وأيقونة ورابط وصورة.
+# لو طلع أي خطأ يفشل الفحص ويوصل تنبيه بالإيميل لصاحب المستودع.
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'site.html', 'tilawa-file.html', 'ann.json', 'mushaf/**', 'tools/fahs/**']
+jobs:
+  fahs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: انتظار النشر
+        if: github.event_name == 'push'
+        run: sleep 120
+      - name: الفحص الشامل
+        run: |
+          node tools/fahs/fahs.js https://almuhalhal94-hash.github.io/ibnrushd-islamic/ index.html | tee fahs.txt
+          grep -q 'صفر أخطاء' fahs.txt
