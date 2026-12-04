@@ -28,5 +28,14 @@ service cloud.firestore {
       allow get: if true;
       allow list, write: if allowed();
     }
+    // إشعارات موقع القسم (push.js): كل جهاز يسجّل رمزه بنفسه بدون دخول، ولا أحد يقرأ الرموز إلا الحساب المعتمد وسكربت الإرسال.
+    match /push/{id} {
+      allow read, delete: if allowed();
+      allow create, update: if request.resource.data.keys().hasOnly(['t', 'at', 'p', 'f'])
+        && request.resource.data.t is string && request.resource.data.t.size() > 20 && request.resource.data.t.size() <= 600
+        && request.resource.data.at is int
+        && request.resource.data.p is string && request.resource.data.p.size() <= 20
+        && request.resource.data.f is list && request.resource.data.f.size() <= 10;
+    }
   }
 }

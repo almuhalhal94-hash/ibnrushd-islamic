@@ -122,6 +122,7 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
   <p class="sig">قسم التربية الإسلامية · مدرسة ابن رشد الإعدادية للبنين</p>
 </main>
+<script src="push.js"></script>
 <script>
 (function(){
 /* رجوع: لو جاء من الموقع نرجعه لنفس المكان، وإلا لصفحة التواصل */
@@ -172,21 +173,16 @@ var SWOK='serviceWorker' in navigator&&'Notification' in window&&'indexedDB' in 
 try{if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage('rud-check')})}}catch(e){}
 function db(){return new Promise(function(ok,no){var q=indexedDB.open('rudud',1);q.onupgradeneeded=function(){q.result.createObjectStore('subs',{keyPath:'fp'})};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})}
 function fp(){return crypto.subtle.encrypt({name:'AES-GCM',iv:new Uint8Array(12)},KEY,new Uint8Array(16)).then(function(b){return Array.from(new Uint8Array(b).slice(0,12)).map(function(v){return v.toString(16).padStart(2,'0')}).join('')})}
-function bell(found){var old=document.getElementById('bell');if(old)old.remove();if(!SWOK||!KEY)return;
-  var b=el('div','bellbox');b.id='bell';
-  b.appendChild(el('b',null,found?'🔔 تبي ينبهك الجوال إذا وصل رد جديد؟':'🔔 تبي ينبهك الجوال أول ما يوصل الرد؟'));
-  b.appendChild(el('p',null,'التنبيه يشتغل على هذا الجهاز فقط، ورقم ابنك ما ينحفظ. وللتنبيه وأنت مسكّر الموقع: ثبّت الموقع كتطبيق على جوالك.'));
-  var btn=el('button',null,'فعّل التنبيه');btn.type='button';b.appendChild(btn);
-  btn.addEventListener('click',function(){btn.disabled=true;
-    Notification.requestPermission().then(function(pm){if(pm!=='granted'){btn.textContent='التنبيهات مقفلة في المتصفح';return}
-      return Promise.all([fp(),db(),load()]).then(function(v){var rec={fp:v[0],key:KEY,salt:v[2].salt,seen:v[2].r.map(function(x){return x.i}),t:Date.now()};
-        return new Promise(function(ok){var q=v[1].transaction('subs','readwrite').objectStore('subs').put(rec);q.onsuccess=ok;q.onerror=ok})})
-      .then(function(){return navigator.serviceWorker.ready}).then(function(r){
-        if(r.periodicSync)r.periodicSync.register('rud-check',{minInterval:3*3600*1000}).catch(function(){});
-        r.showNotification('تم تفعيل تنبيه الردود ✅',{body:'بيوصلك تنبيه أول ما يرد المعلم بإذن الله.',icon:'icons/icon-192.png',lang:'ar',dir:'rtl'});
-        btn.textContent='✓ التنبيه مفعّل'})})
-    .catch(function(){btn.disabled=false;btn.textContent='جرّب مرة ثانية'})});
-  res.parentNode.insertBefore(b,res.nextSibling)}
+/* بصمة الرد (f) = أول 16 خانة من SHA-256 للبصمة المحلية؛ نفس اللي يكتبه src/add_reply.py مع كل رد، فسكربت الإرسال يعرف لمين يرسل بدون ما يعرف الرقم */
+function fhash(x){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)).then(function(b){return Array.from(new Uint8Array(b).slice(0,8)).map(function(v){return v.toString(16).padStart(2,'0')}).join('')})}
+function saveSub(){return Promise.all([fp(),db(),load()]).then(function(v){var rec={fp:v[0],key:KEY,salt:v[2].salt,seen:v[2].r.map(function(x){return x.i}),t:Date.now()};
+  return new Promise(function(ok){var q=v[1].transaction('subs','readwrite').objectStore('subs').put(rec);q.onsuccess=ok;q.onerror=ok})})
+  .then(function(){return navigator.serviceWorker.ready}).then(function(r){if(r.periodicSync)r.periodicSync.register('rud-check',{minInterval:3*3600*1000}).catch(function(){})}).catch(function(){})}
+function bell(found){var old=document.getElementById('bell');if(old)old.remove();if(!KEY||!window.IslPush)return;
+  var b=el('div');b.id='bell';b.style.marginTop='16px';res.parentNode.insertBefore(b,res.nextSibling);
+  fp().then(fhash).then(function(f){
+    IslPush.box(b,{f:f,title:found?'🔔 تبي يوصلك إشعار إذا وصل رد جديد؟':'🔔 تبي يوصلك إشعار أول ما يوصل الرد؟',note:'الإشعار يوصل لهذا الجوال حتى والموقع مسكّر، ورقم ابنك ما ينحفظ ولا ينرسل لأي مكان.',done:saveSub});
+    var x=b.querySelector('.pbx');if(x&&x.hidden)b.remove()}).catch(function(){b.remove()})}
 })();
 </script>
 </body>

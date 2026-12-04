@@ -22,6 +22,12 @@ async function rudCheck(){try{const db=await rudDB();const subs=await new Promis
   for(const x of fresh){try{await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(x.i)},s.key,b64u(x.c));n++}catch(e){}}
   if(n)await self.registration.showNotification('وصل رد المعلم على استفساركم 📩',{body:'اضغط لعرض الرد في «ردود القسم»',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'rud-'+s.fp,lang:'ar',dir:'rtl',data:{go:'rudud.html'}});
   s.seen=d.r.map(x=>x.i);await new Promise(ok=>{const q=db.transaction('subs','readwrite').objectStore('subs').put(s);q.onsuccess=ok;q.onerror=ok})}}catch(e){}}
+/* إشعار حقيقي من سكربت قوقل عبر FCM (push.js): يطلع حتى والموقع مسكّر، والآيفون من الشاشة الرئيسية. لازم كل push يعرض إشعار (شرط أبل) */
+self.addEventListener('push',e=>{let d={};try{const j=e.data?e.data.json():{};d=j.data||j.notification||j}catch(x){d={body:e.data?e.data.text():''}}
+ e.waitUntil((async()=>{
+  if(d.id){try{const c=await caches.open(META),m=await c.match('notified'),nt=m?await m.json():[];if(nt.indexOf(d.id)<0){nt.push(d.id);await c.put('notified',new Response(JSON.stringify(nt.slice(-300))))}}catch(x){}}
+  await self.registration.showNotification(d.title||'قسم التربية الإسلامية',{body:d.body||'',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:d.tag||d.id||undefined,renotify:!!(d.tag||d.id),lang:'ar',dir:'rtl',data:{go:d.go||''}});
+  try{if(self.navigator.setAppBadge&&d.kind==='rud')self.navigator.setAppBadge(1)}catch(x){}})())});
 self.addEventListener('periodicsync',e=>{if(e.tag==='ann-check'||e.tag==='rud-check')e.waitUntil(Promise.all([annCheck(),rudCheck()]))});
 self.addEventListener('message',e=>{if(e.data==='ann-check')e.waitUntil(annCheck());if(e.data==='rud-check')e.waitUntil(rudCheck())});
 self.addEventListener('notificationclick',e=>{e.notification.close();const go=(e.notification.data||{}).go||'';const url=self.registration.scope+(/\.html/.test(go)?go:(go&&go.charAt(0)!=='#'?'#'+go:''));

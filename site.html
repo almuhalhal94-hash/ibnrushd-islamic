@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a6e4b"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="التربية الإسلامية"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><script src="push.js" defer></script><meta name="theme-color" content="#0a6e4b"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="التربية الإسلامية"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <title>قسم التربية الإسلامية بابن رشد</title>
@@ -1189,7 +1189,7 @@ function annBadge(n){try{if(navigator.setAppBadge){if(n)navigator.setAppBadge(n)
 function annCanAsk(){return 'Notification' in window&&'serviceWorker' in navigator&&Notification.permission==='default'}
 function annSync(){try{if(window.caches)caches.open('isl-meta').then(function(c){c.put('seen',new Response(JSON.stringify(annSeen())))})}catch(e){}
  try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){if(r.periodicSync)r.periodicSync.register('ann-check',{minInterval:6*3600*1000}).catch(function(){})})}catch(e){}}
-function annAsk(){Notification.requestPermission().then(function(p){if(p==='granted'){annSync();navigator.serviceWorker.ready.then(function(r){r.showNotification('تم تفعيل التنبيهات ✅',{body:'بيوصلك تنبيه مع كل إضافة جديدة في موقع قسم التربية الإسلامية',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'notif-on',lang:'ar',dir:'rtl'})})}annOpen()})}
+function annAsk(){if(window.IslPush&&IslPush.ok){IslPush.enable().then(function(){annSync()}).catch(function(){}).then(annOpen);return}Notification.requestPermission().then(function(p){if(p==='granted'){annSync();navigator.serviceWorker.ready.then(function(r){r.showNotification('تم تفعيل التنبيهات ✅',{body:'بيوصلك تنبيه مع كل إضافة جديدة في موقع قسم التربية الإسلامية',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'notif-on',lang:'ar',dir:'rtl'})})}annOpen()})}
 
 function annList(){return ANNS().filter(function(a){return !a.quiet})}
 function annUnseen(){var s=annSeen();return annList().filter(function(a){return s.indexOf(a.id)<0})}

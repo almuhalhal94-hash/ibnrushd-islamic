@@ -31,6 +31,10 @@ key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=base64.b64decode(db[
                  iterations=db['iter']).derive(cpr.encode())
 iv = os.urandom(12)
 ct = AESGCM(key).encrypt(iv, json.dumps(rec, ensure_ascii=False).encode(), None)
-db['r'].append({'i': base64.b64encode(iv).decode(), 'c': base64.b64encode(ct).decode()})
+# f = بصمة ولي الأمر للإشعارات (نفس rudud.html): SHA-256(hex(AES-GCM(key, iv=0, 16 صفر)[:12]))[:16]
+import hashlib
+fp = AESGCM(key).encrypt(bytes(12), bytes(16), None)[:12].hex()
+f = hashlib.sha256(fp.encode()).hexdigest()[:16]
+db['r'].append({'i': base64.b64encode(iv).decode(), 'c': base64.b64encode(ct).decode(), 'f': f})
 json.dump(db, open(DB, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('تمت إضافة الرد. عدد الردود:', len(db['r']))
