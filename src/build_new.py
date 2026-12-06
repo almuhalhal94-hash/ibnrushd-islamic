@@ -22,7 +22,7 @@ head = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf
         '<link rel="apple-touch-icon" href="' + rt + 'icons/apple-touch-icon.png">\n'
         '<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>\n'
         '<script>try{if(\'serviceWorker\' in navigator)navigator.serviceWorker.register(\'' + rt + 'sw.js\')}catch(e){}</script>\n'
-        '<script src="' + rt + 'push.js" defer></script>\n'
+        '<script src="' + rt + 'push.js" data-auto="1" defer></script>\n'
         '</head>\n<body>\n')
 s = s.replace('<title>نموذج موقع قسم التربية الإسلامية – التصميم الجديد</title>', '<title>قسم التربية الإسلامية · مدرسة ابن رشد</title>')
 open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(head + s + '\n</body>\n</html>\n')

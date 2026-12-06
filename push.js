@@ -105,6 +105,27 @@
     };
   }
 
+  /* نافذة تطلع تلقائيًا أول ما يفتح الزائر الموقع (طلب طلال 6 ديسمبر): زر التفعيل مباشرة، أو شرح الإضافة للشاشة الرئيسية على الآيفون.
+     الآيفون ما يسمح بطلب الإذن بدون ضغطة، فالنافذة فيها الزر. ما تتكرر لمن فعّل أو رفض، و«لاحقًا» تأجلها 3 أيام */
+  var AUTO = document.currentScript && document.currentScript.getAttribute('data-auto');
+  function autoAsk() {
+    if (on() && (standalone || !isIOS)) return;
+    if (ok && Notification.permission === 'denied') return;
+    if (!ok && !isIOS) return;
+    var later = Number(ls.get('pushLater') || 0); if (Date.now() - later < 3 * 864e5) return;
+    css();
+    var st = document.createElement('style'); st.textContent = '.pask{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;font-family:inherit;opacity:0;transition:opacity .3s}.pask.on{opacity:1}.pask .paskIn{display:block;width:100%;max-width:460px;margin:0 10px 14px;padding:16px;border-radius:24px;background:linear-gradient(180deg,#0a5b3f,#03241a);color:#f3f7f4;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:translateY(30px);transition:transform .35s}.pask.on .paskIn{transform:none}.pask .pbx{margin:0}.pask .paskLt{display:block;width:100%;margin-top:8px;padding:9px;border:0;background:none;color:#a9c3b7;font:inherit;font-size:13px;cursor:pointer}';
+    document.head.appendChild(st);
+    var w = document.createElement('div'); w.className = 'pask'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'تفعيل الإشعارات');
+    w.innerHTML = '<div class="paskIn"><div class="paskH"></div><button type="button" class="paskLt">لاحقًا</button></div>';
+    document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on') });
+    function close() { w.classList.remove('on'); setTimeout(function () { w.remove() }, 350) }
+    w.querySelector('.paskLt').onclick = function () { ls.set('pushLater', String(Date.now())); close() };
+    w.addEventListener('click', function (e) { if (e.target === w) { ls.set('pushLater', String(Date.now())); close() } });
+    box(w.querySelector('.paskH'), { title: '🔔 فعّل إشعارات قسم التربية الإسلامية', note: 'يوصلك إشعار بكل إعلان جديد ورد المعلم على استفسارك، حتى والموقع مسكّر.', done: function () { setTimeout(close, 1500) } });
+  }
+  if (AUTO) { var go = function () { setTimeout(autoAsk, 2500) }; if (document.readyState === 'complete') go(); else window.addEventListener('load', go) }
+
   window.IslPush = { box: box, enable: enable, on: on, addF: addF, refresh: refresh, isIOS: isIOS, standalone: standalone, ok: ok };
   if (document.readyState === 'complete') setTimeout(refresh, 3000); else window.addEventListener('load', function () { setTimeout(refresh, 3000) });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh() });
