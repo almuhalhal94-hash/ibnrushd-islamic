@@ -1205,7 +1205,7 @@ function rPush(x,v){try{history.pushState({d:((history.state&&history.state.d)||
 function rRep(){try{history.replaceState({d:(history.state&&history.state.d)||0},'','#'+rt())}catch(e){}}
 function rBack(){if(history.state&&history.state.d>0)history.back();else{back();setTimeout(rRep,0)}}
 addEventListener('popstate',function(){if(STU.isOpen()){STU.close(1);return}var t=parse(location.hash);if(!t){if(cur!=='home'&&cur!=='splash'){hist=[];show('home','back')}return}
- if(t.v==='res')STU.set(t.m,t.g);if(t.v==='tilawa'&&t.p!=null&&cur==='tilawa'){tB.goTo(t.p);return}
+ if(t.v==='res')STU.set(t.m,t.g);if(t.v==='tilawa'&&t.p!=null&&cur==='tilawa'){if(t.p>=2&&$('#tSh').hidden)tOpen(t.p);return}
  if(t.v===cur){if(t.v==='res')STU.render();return}
  if(hist.length&&hist[hist.length-1].id===t.v)back();else{hist=[];show(t.v,'back')}});
 /* remember each page's scroll, and where to come back to from a classic page */
@@ -1270,7 +1270,7 @@ function enter(id,mode){var v=document.getElementById(id);
  if(id==='grades')GRD.enter();if(id==='res')STU.render();else STU.stopAu();if(id==='tilawa')tB.reset();if(id==='news'&&!mB.loaded){mB.loaded=1;magLoad('3')}else if(id==='news')mB.reset();
  var after=function(){v.classList.remove('gx');watch(v);var h=$('.hic',v);if(h){h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit');setTimeout(function(){h.classList.remove('hit')},950)}
   if(cur!=='tilawa'&&typeof stopQ==='function')stopQ();if(id==='journey'){lantern();journey()}if(id==='tilawa')HS.start();if(id==='arcade')setTimeout(cf,60);
-  if(id==='tilawa'&&cur==='tilawa'){var t=pendingTab!=null?pendingTab:1;pendingTab=null;setTimeout(function(){tB.goTo(t)},350)}};
+  if(id==='tilawa'&&cur==='tilawa'){var t=pendingTab;pendingTab=null;if(t>=2)setTimeout(function(){tOpen(t)},450)}};
  if(mode!=='back'&&GXC[id]&&!RM){v.classList.add('gx');setTimeout(function(){if(cur===id)GX.section(id,v,after);else after()},mode==='grow'?260:(mode?60:430))}else after();
 }
 var pendingTab=null;
@@ -1416,7 +1416,7 @@ function mzDoc(d){return '<div class="mzd'+(d.win?' win':'')+'"><h5>'+mzEsc(d.t)
   +(d.img&&d.img.length?'<div class="mzs">'+d.img.map(function(u){return '<img loading="lazy" src="'+RT+u+'" alt="'+mzEsc(d.alt||'')+'" data-mzz="'+RT+u+'">'}).join('')+'</div>':'')+'</div>'}
 function mzRender(){var box=$('#tShIn #mzBox');if(!box)return;mzLoad(function(M){if(!M){box.innerHTML='<p class="nt2">تعذّر التحميل، تأكد من الاتصال وحاول مرة ثانية.</p>';return}
   var by={};M.docs.forEach(function(d){by[d.id]=d});
-  box.innerHTML=MZG.map(function(g,i){var ds=g[2].map(function(id){return by[id]}).filter(Boolean);
+  box.innerHTML=(by['tk-bh']?'<div class="mzg"><div class="mzh"><i>★</i><div><b>إنجاز على مستوى مدارس البحرين</b><small>من فرسان مزمار داود إلى المركز الأول</small></div></div>'+mzDoc(by['tk-bh'])+'</div>':'')+MZG.map(function(g,i){var ds=g[2].map(function(id){return by[id]}).filter(Boolean);
     return '<div class="mzg"><div class="mzh"><i>'+AR(i+1)+'</i><div><b>الجولة '+['الأولى','الثانية','الثالثة','الأخيرة'][i]+'</b><small>'+g[1]+'</small></div></div>'+ds.map(mzDoc).join('')+'</div>'}).join('')
    +(by['mz-k2']?'<div class="mzg"><div class="mzh"><i>★</i><div><b>حفل التكريم</b><small>الأول والثاني والثالث الإعدادي</small></div></div>'+mzDoc(by['mz-k2'])+'</div>':'')})}
 document.addEventListener('click',function(e){var z=e.target.closest('[data-mzz]');if(z){var o=document.createElement('div');o.className='mzlb';o.innerHTML='<img src="'+z.dataset.mzz+'" alt="">';o.addEventListener('click',function(){o.parentNode.removeChild(o)});scr.appendChild(o);return}});
