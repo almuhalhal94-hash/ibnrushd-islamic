@@ -108,6 +108,18 @@ function tick() {
 }
 
 // ---------- دوال يدوية ----------
+// ينشر قواعد Firestore (maktab/firestore.rules من الموقع المنشور) بدون فتح Firebase Console
+function publishRules() {
+  const src = UrlFetchApp.fetch(SITE + 'maktab/firestore.rules?t=' + Date.now()).getContentText();
+  if (src.indexOf('match /push/') < 0) throw new Error('ملف القواعد ما فيه push');
+  const R = `https://firebaserules.googleapis.com/v1/projects/${PROJECT}`;
+  const c = UrlFetchApp.fetch(R + '/rulesets', { method: 'post', contentType: 'application/json', headers: hdr(), muteHttpExceptions: true, payload: JSON.stringify({ source: { files: [{ name: 'firestore.rules', content: src }] } }) });
+  if (c.getResponseCode() !== 200) throw new Error('ruleset ' + c.getResponseCode() + ' ' + c.getContentText().slice(0, 400));
+  const rs = JSON.parse(c.getContentText()).name;
+  const u = UrlFetchApp.fetch(R + '/releases/cloud.firestore', { method: 'patch', contentType: 'application/json', headers: hdr(), muteHttpExceptions: true, payload: JSON.stringify({ release: { name: `projects/${PROJECT}/releases/cloud.firestore`, rulesetName: rs } }) });
+  if (u.getResponseCode() !== 200) throw new Error('release ' + u.getResponseCode() + ' ' + u.getContentText().slice(0, 400));
+  log('القواعد انتشرت ✓', rs);
+}
 function checkAccess() {
   const who = UrlFetchApp.fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
   log('الحساب:', JSON.parse(who.getContentText()).email);
