@@ -2,7 +2,7 @@
    من الرقم الشخصي (PBKDF2-SHA256، 250000 دورة) يطلع 48 بايت: أول 32 مفتاح AES-GCM، والباقي اسم المستند في Firestore (yawm/{id}).
    فلا أحد يعرف مكان تقرير الطالب ولا يفتحه إلا برقمه الشخصي، والقاعدة تسمح بقراءة مستند واحد بالاسم فقط (بدون قائمة). */
 var YAWM=(function(){
-var SALT='ibnrushd-islamic/yawm/2026',IT=250000,PROJ='maktab-ibnrushd',KEY='AIzaSyCgFaRSlkmYEn6Lr9VjrXdkzPG8WTYpVGg';
+var SALT='ibnrushd-islamic/yawm/2026',IT=250000,PROJ='qism-islami-ibnrushd',KEY='AIzaSyAPUshFwJKJ7Un-pCQetMvkJm_CVA_RETk';
 var te=new TextEncoder(),td=new TextDecoder();
 function cpr(v){var s=String(v==null?'':v).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/\D/g,'');return /^\d{9}$/.test(s)?s:''}
 function b64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
