@@ -1,10 +1,10 @@
 // مُرسل إشعارات موقع قسم التربية الإسلامية — Google Apps Script (نفس طريقة حارس تطبيق التأمين).
 // كل 5 دقايق (6:00ص–9:30م بتوقيت البحرين): يقرأ ann.json وdata/rudud.json من الموقع المنشور،
 // وأي إعلان جديد يرسله لكل الأجهزة المسجّلة، وأي رد جديد يرسله لجهاز ولي الأمر صاحب الرد فقط (بالبصمة f).
-// يرسل FCM v1 ويقرأ Firestore (maktab-ibnrushd/push) بصلاحية حساب قوقل نفسه (بدون ملف مفتاح).
+// يرسل FCM v1 ويقرأ Firestore (qism-islami-ibnrushd/push) بصلاحية حساب قوقل نفسه (بدون ملف مفتاح).
 // الدوال اللي تشغّلها بيدك من المحرر بالترتيب: checkAccess ← testPush ← setupTrigger (وstopTrigger للإيقاف).
 
-const PROJECT = 'maktab-ibnrushd';
+const PROJECT = 'qism-islami-ibnrushd';
 const SITE = 'https://almuhalhal94-hash.github.io/ibnrushd-islamic/';
 const WIN_FROM = 6 * 60, WIN_TO = 21 * 60 + 30;   // برا هالوقت ما يرسل؛ اللي ينضاف بالليل يطلع الصبح
 const MAX_ANN = 2;                                // أكثر شي إعلانين بالتشغيلة (الباقي يتسجّل بدون إرسال)

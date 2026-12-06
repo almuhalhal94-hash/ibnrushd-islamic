@@ -1,14 +1,14 @@
 /* إشعارات حقيقية (Web Push عبر Firebase Cloud Messaging) — نفس طريقة تطبيق التأمين.
    توصل حتى والموقع مسكّر، وعلى الآيفون بشرط: iOS 16.4+ والموقع مضاف للشاشة الرئيسية ومفتوح من الأيقونة.
-   الجهاز يحفظ رمزه في Firestore (maktab-ibnrushd) بمجموعة push/{hash}: {t: الرمز, at, p: نوع الجهاز, f: [بصمات ردود ولي الأمر]}.
+   الجهاز يحفظ رمزه في Firestore (qism-islami-ibnrushd، مشروع القسم على حساب technoislamic7) بمجموعة push/{hash}: {t: الرمز, at, p: نوع الجهاز, f: [بصمات ردود ولي الأمر]}.
    سكربت قوقل (tools/push/Code.gs) يقرأ ann.json وdata/rudud.json ويرسل.
    الاستخدام: IslPush.box(عنصر, {f: بصمة اختيارية, title, note}) يرسم صندوق التفعيل حسب حالة الجهاز. */
 (function () {
   var SRC = (document.currentScript && document.currentScript.src) || location.href;
   var BASE = SRC.replace(/[^\/]*$/, '');
-  var CFG = { apiKey: 'AIzaSyCgFaRSlkmYEn6Lr9VjrXdkzPG8WTYpVGg', authDomain: 'maktab-ibnrushd.firebaseapp.com', projectId: 'maktab-ibnrushd', messagingSenderId: '961987111778', appId: '1:961987111778:web:4e4565519b63d3cdb59a3b' };
+  var CFG = { apiKey: 'AIzaSyAPUshFwJKJ7Un-pCQetMvkJm_CVA_RETk', authDomain: 'qism-islami-ibnrushd.firebaseapp.com', projectId: 'qism-islami-ibnrushd', messagingSenderId: '329984776172', appId: '1:329984776172:web:68636526ea44cc7470d2c9' };
   var FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  var DOC = 'https://firestore.googleapis.com/v1/projects/maktab-ibnrushd/databases/(default)/documents/push/';
+  var DOC = 'https://firestore.googleapis.com/v1/projects/qism-islami-ibnrushd/databases/(default)/documents/push/';
   var ua = navigator.userAgent;
   var isIOS = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
