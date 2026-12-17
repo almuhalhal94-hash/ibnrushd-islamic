@@ -681,6 +681,20 @@ canvas#light{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-
 .season .lanterns span{width:22px;transform-origin:50% 0;animation:swing 3.6s ease-in-out infinite}
 .season .lanterns span:nth-child(2n){animation-delay:-1.4s;margin-top:-8px}
 .season .stxt{text-align:center;font-family:var(--f-disp);font-size:22px}
+.nat{position:relative;padding:4px 0 2px}
+.nat .bunt{position:relative;height:46px;overflow:hidden}
+.nat .bunt svg.cord{position:absolute;inset:0;width:100%;height:46px}
+.nat .bunt .pn{position:absolute;top:0;width:22px;height:30px;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite}
+.nat .bunt .pn i{display:block;width:100%;height:100%;clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:inset 0 -6px 8px rgba(0,0,0,.12)}
+.nat .row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
+.nat .flag{width:54px;height:34px;flex:0 0 auto;transform-origin:0 50%;animation:natwave 2.6s ease-in-out infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));border-radius:3px;overflow:hidden}
+.nat .flag.r{transform-origin:100% 50%;animation-delay:-1.3s}
+.nat .flag svg{display:block;width:100%;height:100%}
+.nat .t{text-align:center;line-height:1.35}
+.nat .t b{display:block;font-family:var(--f-disp);font-size:21px;color:#fff;text-shadow:0 2px 10px rgba(206,17,38,.55)}
+.nat .t small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+@keyframes natwave{0%,100%{transform:perspective(200px) rotateY(0) skewY(0)}50%{transform:perspective(200px) rotateY(-14deg) skewY(-3deg)}}
+@media (prefers-reduced-motion:reduce){.nat .flag,.nat .bunt .pn{animation:none}}
 .season .ribbon{height:34px;border-radius:10px;background:repeating-linear-gradient(90deg,#fff 0 22px,#ce1126 22px 44px);opacity:.9;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 .big .view{zoom:1.14}
 .txb{font-weight:700;font-size:15px}
@@ -1986,12 +2000,15 @@ var SKY={night:['الليل','☾',''],fajr:['وقت الفجر','✦','radial-g
 var skyForce=null;function applySky(){var p=skyForce||phaseNow(),k=SKY[p];scr.style.background=k[2];$('#skyChip').innerHTML=k[1]+' '+k[0]+(skyForce?' · تجربة':'');$$('#devSky button').forEach(function(b){b.classList.toggle('on',b.dataset.sky===skyForce)})}
 /* --- seasons from the Umm al-Qura calendar --- */
 function seasonNow(){var dt=new Date(),m=0,d=0;try{new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'}).formatToParts(dt).forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value})}catch(e){}
- if(dt.getMonth()===11&&(dt.getDate()===16||dt.getDate()===17))return 'national';if(m===9)return 'ramadan';if(m===10&&d<=3||m===12&&d>=10&&d<=13)return 'eid';return ''}
+ if(dt.getMonth()===11&&dt.getDate()>=16&&dt.getDate()<=20)return 'national';if(m===9)return 'ramadan';if(m===10&&d<=3||m===12&&d>=10&&d<=13)return 'eid';return ''}
 var LAN='<svg viewBox="0 0 60 150"><path d="M30 0v32" stroke="#c9952e" stroke-width="2"/><path d="M20 47h20l-5-8H25z" fill="#e9b44c"/><path d="M16 49h28l5 32-9 24H20l-9-24z" fill="#ffc24a" stroke="#e9b44c" stroke-width="2"/><ellipse cx="30" cy="80" rx="5" ry="9" fill="#fffbe8"/><path d="M21 105h18l-4 10H25z" fill="#e9b44c"/></svg>';
+var BHF='<svg viewBox="0 0 50 30" preserveAspectRatio="none"><rect width="50" height="30" fill="#ce1126"/><path d="M0 0h13l7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3H0z" fill="#fff"/></svg>';
+function NATH(){var n=14,p='';for(var i=0;i<n;i++){var x=(i+.5)/n*100,y=4+Math.sin(Math.PI*(i+.5)/n)*12;p+='<span class="pn" style="left:calc('+x+'% - 11px);top:'+y+'px;animation-delay:'+(-i*.37)+'s"><i style="background:'+(i%2?'#fff':'#ce1126')+'"></i></span>'}
+ return '<div class="nat"><div class="bunt"><svg class="cord" viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M0 4Q50 28 100 4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>'+p+'</div><div class="row"><span class="flag">'+BHF+'</span><div class="t"><b>اليوم الوطني المجيد</b><small>كل عام والبحرين بخير · دام عزّك يا وطن 🇧🇭</small></div><span class="flag r">'+BHF.replace('<svg ','<svg style="transform:scaleX(-1)" ')+'</span></div></div>'}
 var seaForce=null,eidT=null;function applySeason(){var t=seaForce!==null?seaForce:seasonNow(),el=$('#season');clearInterval(eidT);el.classList.toggle('on',!!t);
  if(t==='ramadan')el.innerHTML='<div class="lanterns">'+[0,1,2,3,4,5].map(function(){return '<span>'+LAN+'</span>'}).join('')+'</div><div class="stxt gold">رمضان كريم</div>';
  else if(t==='eid'){el.innerHTML='<div class="stxt gold">عيدكم مبارك، وكل عام وأنتم بخير</div>';eidT=setInterval(function(){if(cur==='home'&&!document.hidden)FX.stars(40+Math.random()*(scr.offsetWidth-80),90,12)},2200)}
- else if(t==='national')el.innerHTML='<div class="ribbon"></div><div class="stxt" style="margin-top:6px">كل عام والبحرين بخير · ١٦ ديسمبر</div>';else el.innerHTML='';
+ else if(t==='national')el.innerHTML=NATH();else el.innerHTML='';
  $$('#devSea button').forEach(function(b){b.classList.toggle('on',(b.dataset.sea||'')===(seaForce===null?'#':seaForce))})}
 $('#devSky').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;skyForce=b.dataset.sky==='auto'?null:b.dataset.sky;applySky()});
 $('#devSea').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;seaForce=b.dataset.sea==='#'?null:b.dataset.sea;applySeason()});
